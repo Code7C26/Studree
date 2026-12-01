@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { describeWeekSummary } from './summary.js'
+import { datesOnDay, describeWeekSummary } from './summary.js'
 
 test('describeWeekSummary arma las partes con singular y plural', () => {
   const es = describeWeekSummary({ dates: 1, tasks: 3, overdue: 2 }, 'es')
@@ -14,4 +14,14 @@ test('describeWeekSummary arma las partes con singular y plural', () => {
 test('describeWeekSummary: semana tranquila sin nada', () => {
   assert.equal(describeWeekSummary({ dates: 0, tasks: 0, overdue: 0 }, 'en').calm, true)
   assert.equal(describeWeekSummary({ dates: 0, tasks: 0, overdue: 0 }).parts.length, 2)
+})
+
+test('datesOnDay trae solo las fechas de ese día, pasadas o futuras', () => {
+  const dates = [
+    { id: 'a', title: 'Parcial', date: '2026-11-19' },
+    { id: 'b', title: 'Entrega', date: '2026-11-19' },
+    { id: 'c', title: 'Final', date: '2026-12-20' },
+  ]
+  assert.deepEqual(datesOnDay(dates, '2026-11-19').map((item) => item.id), ['a', 'b'])
+  assert.deepEqual(datesOnDay(dates, '2026-11-20'), [])
 })

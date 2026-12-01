@@ -40,6 +40,7 @@ export default {
     withDates: 'has dates',
     tasksDue: 'tasks due',
     addDate: 'add date',
+    openDates: 'see dates',
     legendDate: 'Date',
     legendTask: 'A task is due',
     upcoming: 'Upcoming',
@@ -55,6 +56,9 @@ export default {
     whatLabel: 'What is it',
     whatPlaceholder: 'Algebra midterm',
     dayLabel: 'Day',
+  },
+  dayDates: {
+    title: 'Dates on {date}',
   },
   tasks: {
     title: 'Tasks',

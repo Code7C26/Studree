@@ -69,14 +69,17 @@ El Inicio ocupa la pantalla entera: **sin explorador ni tabs**.
   - si no hay nada: "Semana tranquila: no tenés fechas ni tareas."
 - **Próxima fecha** (`NextDateCard`): la fecha más cercana con `date >= hoy`, con
   "hoy", "mañana" o "en N días". Si no hay ninguna, botón para agregar una.
-- **Calendario** (`CalendarPanel` + `DateFormModal`):
+- **Calendario** (`CalendarPanel` + `DateFormModal` + `DayDatesModal`):
   - grilla de 6×7, la semana empieza el lunes, ‹ › para cambiar de mes;
   - punto `accent` = fecha importante, punto `text-muted` = vence una tarea pendiente,
     borde `accent` = hoy;
-  - click en un día → alta con ese día; "＋ Fecha" → alta con hoy;
+  - click en un día **sin fechas** → alta con ese día; con **una** fecha → abre esa fecha
+    para editarla o borrarla; con **varias** → `DayDatesModal` deja elegir cuál abrir, o
+    agregar otra ese día; "＋ Fecha" → alta con hoy;
   - "Próximas" muestra hasta 8 fechas desde hoy, y un click abre la edición, con
     "Borrar" (que pide confirmación dentro del mismo modal);
-  - las fechas pasadas solo se ven en la grilla.
+  - la grilla es la vía para editar/borrar las fechas pasadas y las que quedan fuera de
+    esas 8.
 - **Tareas** (`TaskList`):
   - alta con Enter, con un `<input type="date">` nativo opcional;
   - las pendientes van primero con fecha (ascendente) y después sin fecha;
@@ -125,7 +128,7 @@ Tablas `important_dates`, `tasks` y `quick_notes` (migración `0005_home.sql`, R
 | `lib/home/dates.js` · `calendar.js` · `preview.js` · `summary.js` · `greeting.js` | Funciones puras |
 | `constants/homeLimits.js` | Largos máximos (iguales a los `check` de la 0005) |
 | `components/features/home/HomePanel.jsx` | Contenedor común (título, acción, error; variantes `glass` y `hero`) |
-| `components/features/home/{ContinueCard,NextDateCard,WeekSummary,CalendarPanel,DateFormModal,TaskList,QuickNotes}.jsx` | Bloques |
+| `components/features/home/{ContinueCard,NextDateCard,WeekSummary,CalendarPanel,DateFormModal,DayDatesModal,TaskList,QuickNotes}.jsx` | Bloques |
 
 ## Contrato con La Carpeta
 

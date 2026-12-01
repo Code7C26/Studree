@@ -5,10 +5,12 @@ import { ContinueCard } from '../components/features/home/ContinueCard'
 import { NextDateCard } from '../components/features/home/NextDateCard'
 import { CalendarPanel } from '../components/features/home/CalendarPanel'
 import { DateFormModal } from '../components/features/home/DateFormModal'
+import { DayDatesModal } from '../components/features/home/DayDatesModal'
 import { TaskList } from '../components/features/home/TaskList'
 import { QuickNotes } from '../components/features/home/QuickNotes'
 import { describeNextDate, formatLongDay, greetingFor } from '../lib/home/greeting.js'
 import { daysUntil, parseDateKey } from '../lib/home/dates.js'
+import { datesOnDay } from '../lib/home/summary.js'
 import { useI18n } from '../hooks/useI18n.js'
 
 /**
@@ -24,8 +26,31 @@ export function HomePage() {
   const { lang } = useI18n()
   /** Fecha abierta en el modal (alta si no tiene id), o null. */
   const [dateForm, setDateForm] = useState(/** @type {{id?: string, title: string, date: string}|null} */ (null))
+  /** Día con varias fechas: primero se elige cuál abrir, o null. */
+  const [dayPicker, setDayPicker] = useState(
+    /** @type {{key: string, items: import('../types/models.js').ImportantDate[]}|null} */ (null),
+  )
 
   const openNewDate = (key) => setDateForm({ title: '', date: key })
+  const openEditDate = (item) => setDateForm({ id: item.id, title: item.title, date: item.date })
+
+  const pickDay = (key) => {
+    const items = datesOnDay(home.dates.items, key)
+    if (items.length === 0) openNewDate(key)
+    else if (items.length === 1) openEditDate(items[0])
+    else setDayPicker({ key, items })
+  }
+
+  const selectPickedDate = (item) => {
+    setDayPicker(null)
+    openEditDate(item)
+  }
+
+  const addToPickedDay = () => {
+    const key = dayPicker?.key
+    setDayPicker(null)
+    if (key) openNewDate(key)
+  }
 
   const next = home.dates.next
   const nextLine = next ? describeNextDate(next.title, daysUntil(next.date, home.todayKey), lang) : null
@@ -78,7 +103,8 @@ export function HomePage() {
           loading={home.dates.loading}
           error={home.dates.error}
           onAddDate={openNewDate}
-          onEditDate={(item) => setDateForm({ id: item.id, title: item.title, date: item.date })}
+          onPickDay={pickDay}
+          onEditDate={openEditDate}
           className="md:col-span-2 lg:col-span-3"
         />
         <QuickNotes
@@ -93,6 +119,16 @@ export function HomePage() {
           className="md:col-span-2 lg:col-span-1"
         />
       </div>
+
+      {dayPicker && !dateForm && (
+        <DayDatesModal
+          dateKey={dayPicker.key}
+          items={dayPicker.items}
+          onClose={() => setDayPicker(null)}
+          onSelect={selectPickedDate}
+          onAdd={addToPickedDay}
+        />
+      )}
 
       {dateForm && (
         <DateFormModal

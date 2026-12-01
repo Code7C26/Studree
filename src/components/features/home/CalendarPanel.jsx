@@ -12,7 +12,8 @@ const NAV_BUTTON =
 /**
  * Mes chico (hoy en verde; días con fecha subrayados en ámbar; punto gris =
  * vencen tareas) + "Próximas".
- * Click en un día = nueva fecha ese día. Ver docs/features/home.md.
+ * Click en un día con fechas = abrirlas para editar/borrar; vacío = alta.
+ * Ver docs/features/home.md.
  * @param {Object} props
  * @param {string} props.todayKey
  * @param {import('../../../types/models.js').ImportantDate[]} props.upcoming
@@ -20,10 +21,21 @@ const NAV_BUTTON =
  * @param {boolean} props.loading
  * @param {string|null} props.error
  * @param {(key: string) => void} props.onAddDate
+ * @param {(key: string) => void} props.onPickDay
  * @param {(date: import('../../../types/models.js').ImportantDate) => void} props.onEditDate
  * @param {string} [props.className]
  */
-export function CalendarPanel({ todayKey, upcoming, markers, loading, error, onAddDate, onEditDate, className = '' }) {
+export function CalendarPanel({
+  todayKey,
+  upcoming,
+  markers,
+  loading,
+  error,
+  onAddDate,
+  onPickDay,
+  onEditDate,
+  className = '',
+}) {
   const { t, lang } = useI18n()
   const [view, setView] = useState(() => {
     const today = parseDateKey(todayKey)
@@ -66,7 +78,7 @@ export function CalendarPanel({ todayKey, upcoming, markers, loading, error, onA
             formatShortDate(cell.key),
             marker?.dates ? t('home.calendar.withDates') : null,
             marker?.tasks ? t('home.calendar.tasksDue') : null,
-            t('home.calendar.addDate'),
+            marker?.dates ? t('home.calendar.openDates') : t('home.calendar.addDate'),
           ]
             .filter(Boolean)
             .join(', ')
@@ -74,7 +86,7 @@ export function CalendarPanel({ todayKey, upcoming, markers, loading, error, onA
             <button
               key={cell.key}
               type="button"
-              onClick={() => onAddDate(cell.key)}
+              onClick={() => onPickDay(cell.key)}
               aria-label={label}
               aria-current={isToday ? 'date' : undefined}
               className={`flex h-10 flex-col items-center justify-center gap-0.5 rounded-lg text-sm transition-colors ${

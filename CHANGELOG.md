@@ -6,6 +6,23 @@
 
 ---
 
+## [0.26.12] — 2026-11-30
+
+### Fixed — Fechas pasadas atrapadas en el calendario del Inicio
+
+> Request: "no puedo borrar las fechas que agregué desde dentro del calendario (…) y no
+> aparecen en ningún lado".
+
+- `components/features/home/CalendarPanel.jsx`: click en un día con fechas ya no crea una fecha
+  nueva; abre las existentes (una → edición directa; varias → selector).
+- `components/features/home/DayDatesModal.jsx` (nuevo): lista las fechas de un día para elegir
+  cuál editar/borrar, o agregar otra ese día.
+- `pages/HomePage.jsx` · `lib/home/summary.js` (`datesOnDay`): resuelven el día clickeado contra
+  las fechas cargadas, incluidas las pasadas y las que no entran en "Próximas" (máx. 8).
+- i18n `es`/`en` y docs (`features/home.md`).
+
+---
+
 ## [0.26.11] — 2026-11-12
 
 ### Fixed — Pantallas cortadas y borrar materias

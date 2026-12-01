@@ -40,6 +40,7 @@ export default {
     withDates: 'con fechas',
     tasksDue: 'vencen tareas',
     addDate: 'agregar fecha',
+    openDates: 'ver fechas',
     legendDate: 'Fecha',
     legendTask: 'Vence una tarea',
     upcoming: 'Próximas',
@@ -55,6 +56,9 @@ export default {
     whatLabel: 'Qué es',
     whatPlaceholder: 'Parcial de Álgebra',
     dayLabel: 'Día',
+  },
+  dayDates: {
+    title: 'Fechas del {date}',
   },
   tasks: {
     title: 'Tareas',

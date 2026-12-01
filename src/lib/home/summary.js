@@ -50,6 +50,17 @@ export function pickNextDate(dates, todayKey) {
 }
 
 /**
+ * Fechas de un día concreto (pasadas o futuras), en el orden en que vienen.
+ * Sirve para abrir desde la grilla las que no entran en "Próximas".
+ * @param {ImportantDate[]} dates
+ * @param {string} key - `YYYY-MM-DD`
+ * @returns {ImportantDate[]}
+ */
+export function datesOnDay(dates, key) {
+  return dates.filter((item) => item.date === key)
+}
+
+/**
  * "Esta semana" = los próximos 7 días (hoy a hoy+6).
  * @param {{dates: ImportantDate[], tasks: Task[], todayKey: string}} input
  * @returns {{dates: number, tasks: number, overdue: number}}
