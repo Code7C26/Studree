@@ -1,6 +1,8 @@
 # Feature: Presentación del pitch (`pitch/`)
 
-> **Estado:** ✅ Implementado (2026-11-11)
+> **Estado:** ✅ Implementado (2026-11-11) · **Fuera del repo** (2026-12-01): la carpeta
+> `pitch/` se quitó de la última versión por pedido del equipo; el material vive fuera del
+> repositorio.
 > **Archivos clave:** `pitch/index.html`, `pitch/styles.css`, `pitch/app.js`, `pitch/fonts/`,
 > `pitch/assets/`, `pitch/media/`
 > **Dependencias nuevas:** ninguna (HTML + CSS + JS sin frameworks ni CDN)

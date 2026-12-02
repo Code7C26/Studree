@@ -6,6 +6,19 @@
 
 ---
 
+## [0.26.14] — 2026-12-01
+
+### Changed — `pitch/` fuera del repositorio público
+
+> Request: "en GitHub está la carpeta pitch, que dice estrictamente que no debe ser público".
+
+- Se elimina `pitch/` (diapositivas, flyer, fuentes y media) de la última versión del repo.
+  El material se conserva fuera del repositorio; sigue en el historial de git (se eligió no
+  reescribirlo).
+- `docs/features/pitch.md`: se aclara que la carpeta ya no está en el repo.
+
+---
+
 ## [0.26.13] — 2026-12-01
 
 ### Fixed — "Deshacer" de las notas rápidas borraba otra nota
