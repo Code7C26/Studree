@@ -57,7 +57,7 @@ se hace en la web desplegada.
 | 6 | Lo que existe | Libreta/carpeta/Word, ChatGPT y Astra AI frente a Studree | La encuesta; Astra AI según su ficha de la App Store (tutor: subís material y te prepara para un examen) |
 | 7 | La solución | Tus apuntes + una IA que los conoce | Producto |
 | 8 | Demo en vivo | studree.vercel.app | — |
-| 9 | Recorrido | Mayo → noviembre de 2026 · **230+** commits · **18** fases · 3 personas de afuera la probaron | `git log`, `docs/01-project-overview.md`, dato del equipo |
+| 9 | Recorrido | Mayo → noviembre de 2026 · **240+** commits · **18** fases · 3 personas de afuera la probaron | `git log`, `docs/01-project-overview.md`, dato del equipo |
 | 10 | I+D técnica | 621 tests · 25 ADR · 13 migraciones · de 5 niveles a la Carpeta (ADR-014, ADR-017) | `npm test`, `docs/02-architecture.md`, `supabase/migrations/` |
 | 11 | Equipo | Mateo: investigación, negocio y documentación final · Nico: la idea y el desarrollo | Dato del equipo |
 | 12 | Mercado | TAM **2.540.854** universitarios (pregrado y grado, 2022) · SAM **337.086** universitarios en Córdoba · SOM **40** estudiantes, como todo su curso, con la versión gratuita (el TP decía 100; el equipo lo bajó a algo concreto de hoy, sin meta de Premium) | Síntesis de Información Estadísticas Universitarias 2022-2023 (Min. de Capital Humano) · Indicadores Provinciales de CyT, Min. de Ciencia y Tecnología de Córdoba (2023) · TP de mercado |
@@ -69,8 +69,34 @@ se hace en la web desplegada.
 **Precio:** los TPs estimaban $7.000 y después $8.000; al lanzar se fijó en $4.999 para que sea
 accesible a estudiantes. La presentación muestra solo el precio actual (el equipo pidió no mencionar
 el del TP). Si cambia `PREMIUM_PRICE`, actualizar la diapositiva 13. El número de commits de la
-diapositiva 9 va como piso redondo ("230+", con `data-suffix`): sigue siendo cierto aunque se sigan
-sumando commits. Al 2026-11-12 eran 237.
+diapositiva 9 va como piso redondo (**240+**, con `data-suffix`): sigue siendo cierto aunque se
+sigan sumando commits. Al 2026-12-02 son 244 en `main`.
+
+## Piezas imprimibles (2026-12-02)
+
+En `pitch/print/` (local, fuera del repo como el resto de `pitch/`). Todas son HTML que se
+exportan a PDF al **100 %**, sin márgenes y con "Gráficos de fondo" activado. Verificado: cada una
+ocupa **una sola página** al imprimir.
+
+| Archivo | Pieza | Formato | Notas |
+|---------|-------|---------|-------|
+| `credenciales.html` | Credenciales de Mateo (CEO) y Nicolás (CTO) | A4 vertical | Dos tarjetas de 85 × 120 mm con línea punteada de corte |
+| `folleto.html` | Folleto de mano de una carilla | 80 × 160 mm | Claim, 3 bloques, franja "76,2 % · 24 respuestas" y QR |
+| `folleto-3up-a4.html` | Imposición de folletos | A4 vertical | 3 folletos de 80 × 160 mm por hoja (2 verticales + 1 rotada) con marcas de corte; 5 copias = 15 folletos |
+| `banner.html` | Banner vertical de escritorio | 900 × 1800 mm (90 × 180 cm) | "STUDREE." + vista de la app (hoja + El Brote citando), 3 pills y QR grande (160 mm) |
+| `hoja-feedback-a4.html` | Hoja de feedback para completar | A4 apaisado | Renglones, casillas y QR; pensada para completar con marcador |
+
+`folleto-a4.html` conserva la versión A4 anterior del folleto (una carilla, más contenido).
+`folleto.pdf` (80 × 160 mm) y `folleto-3up-a4.pdf` conviven: el segundo es la imposición para imprimir 15 unidades en 5 hojas A4.
+
+### Cambios de diapositivas (2026-12-02)
+
+- **7:** la jerarquía habla de "carrera o curso → materia → hoja" (carreras, secundario y
+  capacitación) y el Brote pide "Aceptar" antes de modificar una hoja.
+- **9:** el contador de commits vuelve a piso redondo **240+**.
+- **10:** el recorrido usa "carrera o curso" y la clave de la IA se menciona en una Edge Function.
+- **12:** el mercado suma cursos y capacitaciones; el SOM aclara que también sirve para cursos.
+- **14:** tercer bloque de portabilidad (`.md` · `.zip` · Copiar para IA / Obsidian y otras IA).
 
 ## Controles
 

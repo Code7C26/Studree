@@ -6,6 +6,42 @@
 
 ---
 
+## [0.26.16] — 2026-12-02
+
+### Fixed — El explorador navegable sin señal
+
+> Request: dejar la app lista para mostrarla en el notebook y el celular en la feria (demo sin wifi).
+
+- `src/hooks/useExplorerTree.js`: si Supabase falla sin conexión pero hay carreras en cache,
+  el árbol se arma igual (ADR-007) en lugar de vaciarse. Antes el explorador quedaba vacío y
+  no había forma de entrar a una materia guardada offline.
+- `docs/features/mobile.md`: se documenta la lectura sin señal del explorador.
+
+---
+
+## [0.26.15] — 2026-12-02
+
+### Changed — Actualización del pitch y piezas imprimibles
+
+> Request: actualizar la presentación (5 cambios) y crear credenciales, folleto, banner y hoja de feedback.
+
+- `pitch/index.html` (local, fuera del repo): diapositiva 7 (jerarquía "carrera o curso" y el Brote
+  pide "Aceptar" antes de modificar), 9 (240+ commits), 10 (lenguaje carrera/curso y clave de la IA
+  en una Edge Function), 12 (el mercado incluye cursos y capacitaciones) y 14 (tercer bloque de
+  portabilidad `.md` · `.zip` · Copiar para IA).
+- Nuevas piezas en `pitch/print/`: `credenciales.html` (A4, 2 tarjetas de 85 × 120 mm),
+  `folleto.html` (80 × 160 mm con QR; la versión A4 queda en `folleto-a4.html`),
+  `banner.html` (900 × 1800 mm: "STUDREE." + vista de la app con hoja y El Brote citando, 3 pills y QR grande;
+  sin sombras ni grano, renglones vectoriales para impresión nítida) y
+  `hoja-feedback-a4.html` (A4 apaisado para completar). Cada una
+  ocupa una sola página al exportar a PDF.
+- `pitch/print/folleto-3up-a4.html` / `.pdf`: imposición de 3 folletos de 80 × 160 mm por A4
+  (2 verticales + 1 rotada) con marcas de corte; 5 copias dan 15 folletos. No reemplaza a
+  `folleto.pdf`, que sigue siendo la versión de una unidad.
+- `docs/features/pitch.md`: se documentan las piezas imprimibles y su forma de impresión.
+
+---
+
 ## [0.26.14] — 2026-12-01
 
 ### Changed — `pitch/` fuera del repositorio público

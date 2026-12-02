@@ -78,7 +78,11 @@ export function useExplorerTree() {
       sheetsService.list(undefined, undefined, { columns: 'id, subject_id' }),
     ])
 
-    if (careersResult.error) {
+    // Sin señal `crudService` devuelve la cache junto con el error: si hay
+    // carreras guardadas se arma el árbol igual (lectura sin señal, ADR-007),
+    // porque si no el explorador quedaría vacío y no habría forma de navegar.
+    const hasCachedTree = (careersResult.data?.length ?? 0) > 0
+    if (careersResult.error && !hasCachedTree) {
       setError(careersResult.error)
       setCareers([])
       setSearchIndex([])

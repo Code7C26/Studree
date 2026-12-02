@@ -45,6 +45,9 @@
 - `useFolder` pasa `onCached` a `sheetsService.list` y cachea la materia en
   `cacheKey('subject', <id>)`: ante fallo de red muestra lo guardado (`nextFolderSheets`
   conserva lo de pantalla ante error; probado en `lib/editor/folderSheets.test.js`).
+- `useExplorerTree` arma el árbol con la cache cuando la red falla: `crudService.list`
+  devuelve lo guardado con el error, y si hay carreras se pintan igual (si no, el explorador
+  quedaría vacío y no se podría navegar a una materia sin señal).
 - `sw.js` (sin dependencias):
   - **cache-first** para el shell: `/assets/` (build de Vite con hash), `/icons/`, `/logo.jpg`,
     `/manifest.webmanifest` y las fuentes de Google;
