@@ -91,9 +91,11 @@ El Inicio ocupa la pantalla entera: **sin explorador ni tabs**.
   - textarea "Anotá algo…": Ctrl+Enter o **Guardar**;
   - click en una nota → edición en el lugar, que se guarda al salir del campo (vacía
     vuelve al texto anterior);
-  - ✕ oculta la nota y muestra "Nota borrada · Deshacer" durante 5 s, y recién después
-    se borra. Si se sale del Inicio antes, el borrado se manda igual. Hay un solo
-    borrado pendiente a la vez.
+  - ✕ oculta la nota y muestra el aviso fijo "Nota borrada · Deshacer" (`UndoToast`,
+    abajo al centro, 6 s) y recién después se borra. Va en un toast fijo a propósito:
+    un aviso inline reacomodaba la lista y dejaba el ✕ de la nota siguiente debajo del
+    cursor, así que un click tardío en "Deshacer" borraba otra nota. Si se sale del
+    Inicio antes, el borrado se manda igual. Hay un solo borrado pendiente a la vez.
 
 ## Datos
 

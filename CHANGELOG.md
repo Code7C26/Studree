@@ -6,6 +6,22 @@
 
 ---
 
+## [0.26.13] — 2026-12-01
+
+### Fixed — "Deshacer" de las notas rápidas borraba otra nota
+
+> Request: "tocás X y aparece deshacer, después tocás deshacer y se borra de la página".
+
+- `components/features/home/QuickNotes.jsx`: el aviso de borrado pasa a `UndoToast` (fijo, abajo
+  al centro, 6 s). Antes era inline: al vencer los 5 s desaparecía y reacomodaba la lista, dejando
+  el ✕ de la nota siguiente justo en la coordenada de "Deshacer"; un click tardío borraba esa nota.
+- `hooks/useHome.js`: el borrado pendiente lo confirma el toast al cerrarse (`commitNoteRemoval`);
+  se elimina el `setTimeout` propio y se expone `pendingNoteId`.
+- `pages/HomePage.jsx`: pasa `pendingNoteId` y `onCommitRemove`.
+- Docs (`features/home.md`).
+
+---
+
 ## [0.26.12] — 2026-11-30
 
 ### Fixed — Fechas pasadas atrapadas en el calendario del Inicio

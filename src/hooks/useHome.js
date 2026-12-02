@@ -23,9 +23,6 @@ import {
   upcomingDates,
 } from '../lib/home/summary.js'
 
-/** Cuánto se puede deshacer el borrado de una nota. */
-const UNDO_MS = 5000
-
 /**
  * Una colección del Inicio: carga (cache primero) + `mutate` optimista.
  * @param {{list: Function}} service - Constante de módulo (identidad estable).
@@ -89,7 +86,7 @@ const replaceById = (id, data) => (current) => current.map((item) => (item.id ==
  *   lastSheet: {data: LastSheet|null, loading: boolean, error: string|null},
  *   dates: {items: ImportantDate[], upcoming: ImportantDate[], next: ImportantDate|null, loading: boolean, error: string|null},
  *   tasks: {pending: Task[], done: Task[], loading: boolean, error: string|null},
- *   notes: {items: QuickNote[], pendingRemoval: boolean, loading: boolean, error: string|null},
+ *   notes: {items: QuickNote[], pendingNoteId: string|null, loading: boolean, error: string|null},
  *   summary: {dates: number, tasks: number, overdue: number},
  *   markers: Map<string, {dates: boolean, tasks: boolean}>,
  *   createDate: (values: {title: string, date: string}) => Promise<string|null>,
@@ -103,6 +100,7 @@ const replaceById = (id, data) => (current) => current.map((item) => (item.id ==
  *   updateNote: (id: string, body: string) => Promise<string|null>,
  *   removeNote: (id: string) => void,
  *   undoRemoveNote: () => void,
+ *   commitNoteRemoval: () => void,
  * }}
  */
 export function useHome() {
@@ -223,15 +221,15 @@ export function useHome() {
     [mutateNotes, setNotes],
   )
 
-  // Borrado con "Deshacer": la nota se oculta ya y se borra de verdad a los 5 s.
-  // Solo hay UN borrado pendiente a la vez: borrar otra nota confirma la anterior.
-  const pendingNoteRef = useRef(/** @type {{id: string, timer: ReturnType<typeof setTimeout>}|null} */ (null))
+  // Borrado con "Deshacer": la nota se oculta ya y el aviso flotante (UndoToast)
+  // confirma el borrado al cerrarse. Solo hay UN borrado pendiente a la vez:
+  // borrar otra nota confirma la anterior.
+  const pendingNoteRef = useRef(/** @type {{id: string}|null} */ (null))
   const [pendingNoteId, setPendingNoteId] = useState(null)
 
   const commitNoteRemoval = useCallback(() => {
     const pending = pendingNoteRef.current
     if (!pending) return
-    clearTimeout(pending.timer)
     pendingNoteRef.current = null
     setPendingNoteId(null)
     mutateNotes((current) => current.filter((note) => note.id !== pending.id), () => quickNotesService.remove(pending.id))
@@ -240,16 +238,13 @@ export function useHome() {
   const removeNote = useCallback(
     (id) => {
       commitNoteRemoval()
-      pendingNoteRef.current = { id, timer: setTimeout(commitNoteRemoval, UNDO_MS) }
+      pendingNoteRef.current = { id }
       setPendingNoteId(id)
     },
     [commitNoteRemoval],
   )
 
   const undoRemoveNote = useCallback(() => {
-    const pending = pendingNoteRef.current
-    if (!pending) return
-    clearTimeout(pending.timer)
     pendingNoteRef.current = null
     setPendingNoteId(null)
   }, [])
@@ -278,7 +273,7 @@ export function useHome() {
     lastSheet,
     dates: { items: dates.items, upcoming: derived.upcoming, next: derived.next, loading: dates.loading, error: dates.error },
     tasks: { pending: derived.pending, done: derived.done, loading: tasks.loading, error: tasks.error },
-    notes: { items: derived.notes, pendingRemoval: pendingNoteId !== null, loading: notes.loading, error: notes.error },
+    notes: { items: derived.notes, pendingNoteId, loading: notes.loading, error: notes.error },
     summary: derived.summary,
     markers: derived.markers,
     createDate,
@@ -292,5 +287,6 @@ export function useHome() {
     updateNote,
     removeNote,
     undoRemoveNote,
+    commitNoteRemoval,
   }
 }

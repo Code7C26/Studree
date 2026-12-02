@@ -109,13 +109,14 @@ export function HomePage() {
         />
         <QuickNotes
           notes={home.notes.items}
-          pendingRemoval={home.notes.pendingRemoval}
+          pendingNoteId={home.notes.pendingNoteId}
           loading={home.notes.loading}
           error={home.notes.error}
           onCreate={home.createNote}
           onUpdate={home.updateNote}
           onRemove={home.removeNote}
           onUndoRemove={home.undoRemoveNote}
+          onCommitRemove={home.commitNoteRemoval}
           className="md:col-span-2 lg:col-span-1"
         />
       </div>

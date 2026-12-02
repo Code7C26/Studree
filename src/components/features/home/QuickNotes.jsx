@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { HomePanel } from './HomePanel'
 import { Button } from '../../ui/Button'
+import { UndoToast } from '../../ui/UndoToast'
 import { HOME_LIMITS } from '../../../constants/homeLimits.js'
 import { Icon } from '../../ui/Icon'
 import { useI18n } from '../../../hooks/useI18n.js'
@@ -87,16 +88,28 @@ function NoteCard({ note, onUpdate, onRemove, index }) {
  * Notas rápidas tipo post-it, la más nueva primero. Ver docs/features/home.md.
  * @param {Object} props
  * @param {import('../../../types/models.js').QuickNote[]} props.notes
- * @param {boolean} props.pendingRemoval - Hay una nota recién borrada que se puede deshacer.
+ * @param {string|null} props.pendingNoteId - Nota recién borrada que se puede deshacer.
  * @param {boolean} props.loading
  * @param {string|null} props.error
  * @param {(body: string) => Promise<string|null>} props.onCreate
  * @param {(id: string, body: string) => Promise<string|null>} props.onUpdate
  * @param {(id: string) => void} props.onRemove
  * @param {() => void} props.onUndoRemove
+ * @param {() => void} props.onCommitRemove
  * @param {string} [props.className]
  */
-export function QuickNotes({ notes, pendingRemoval, loading, error, onCreate, onUpdate, onRemove, onUndoRemove, className = '' }) {
+export function QuickNotes({
+  notes,
+  pendingNoteId,
+  loading,
+  error,
+  onCreate,
+  onUpdate,
+  onRemove,
+  onUndoRemove,
+  onCommitRemove,
+  className = '',
+}) {
   const { t } = useI18n()
   const [body, setBody] = useState('')
   const [saving, setSaving] = useState(false)
@@ -140,18 +153,6 @@ export function QuickNotes({ notes, pendingRemoval, loading, error, onCreate, on
         </div>
       </div>
 
-      {pendingRemoval && (
-        <div
-          role="status"
-          className="mt-3 flex items-center justify-between rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm text-text"
-        >
-          {t('home.notes.removed')}
-          <button type="button" onClick={onUndoRemove} className="min-h-8 font-medium text-accent hover:text-accent-soft">
-            {t('common.undo')}
-          </button>
-        </div>
-      )}
-
       {loading && notes.length === 0 ? (
         <p className="mt-3 text-sm text-text-muted">{t('common.loading')}</p>
       ) : notes.length === 0 ? (
@@ -163,6 +164,15 @@ export function QuickNotes({ notes, pendingRemoval, loading, error, onCreate, on
           ))}
         </ul>
       )}
+
+      {/* Toast fijo: si el aviso fuera inline, al desaparecer dejaría el ✕ de la
+          nota siguiente justo debajo del cursor y "Deshacer" borraría otra nota. */}
+      <UndoToast
+        key={pendingNoteId ?? 'none'}
+        message={pendingNoteId ? t('home.notes.removed') : null}
+        onUndo={onUndoRemove}
+        onClose={onCommitRemove}
+      />
     </HomePanel>
   )
 }
