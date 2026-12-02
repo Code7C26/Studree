@@ -6,7 +6,27 @@
 
 ---
 
-## [0.27.0] — 2026-12-02
+## [0.26.20] — 2026-12-02
+
+### Added — Brote: resumir o tomar examen sobre temas u hojas en particular
+
+> Request: "también se tiene que poder resumir sobre hojas, o tomarme examen sobre hojas o temas [...] así
+> también puede ser unas 3 hojas" → se eligió la opción simple, sin tocar el servidor.
+
+- `src/components/features/assistant/AssistantPanel.jsx`: campo opcional "¿Algo en particular?" en
+  el "¿Sobre qué?" de Resumir y Tomame examen.
+- `src/lib/assistant/requestBuilder.js`: `FOCUS_ACTIONS`, `focusFields`; "Esta hoja · 12/10" en
+  `actionScopeOptions`.
+- `src/hooks/useAssistant.js`: `runAction(action, scopeType, focus)` manda el texto como `message`.
+- `src/pages/SubjectFolderPage.jsx` + `src/lib/assistant/bridge.js`: el contexto lleva
+  `sheetCreatedAt` de la hoja activa.
+- i18n: `assistant.picker.focusLabel`, `assistant.picker.focusPlaceholder`, `assistant.scope.sheetOn`.
+- Tests: `requestBuilder.test.js`. Docs: `docs/features/assistant.md`.
+- Sin cambios en la Edge Function `assistant` (ya aceptaba `message` en `summary` y `quiz`).
+
+---
+
+## [0.26.19] — 2026-12-02
 
 ### Changed — "Carreras" pasa a llamarse "Espacios"
 
