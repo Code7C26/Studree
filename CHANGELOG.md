@@ -6,6 +6,21 @@
 
 ---
 
+## [0.26.18] — 2026-12-02
+
+### Fixed — Mi estudio y Perfil abren sin señal
+
+> Request: "la parte de mi estudio y perfil son las que se quedan en el fondo gris" (sin wifi).
+
+- `vite.config.js`: plugin `swAssetList` que emite `sw-assets.json` con todos los archivos del
+  build (chunks lazy incluidos).
+- `public/sw.js`: en `install` precachea el shell **y** toda esa lista (cache `studree-shell-v3`).
+  Antes solo se cacheaba un chunk cuando se visitaba online; Mi estudio y Perfil quedaban en
+  gris offline porque su `import()` no tenía archivo.
+- `docs/features/mobile.md`: se documenta el precache completo.
+
+---
+
 ## [0.26.17] — 2026-12-02
 
 ### Fixed — Abrir varias cosas sin señal ya no traba la app

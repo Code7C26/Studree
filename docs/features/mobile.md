@@ -54,6 +54,10 @@
   devuelve lo guardado con el error, y si hay carreras se pintan igual (si no, el explorador
   quedaría vacío y no se podría navegar a una materia sin señal).
 - `sw.js` (sin dependencias):
+  - **precache completo al instalar:** además del shell, guarda todos los archivos del build
+    leyendo `sw-assets.json` (lo genera el plugin `swAssetList` de `vite.config.js`). Así las
+    páginas lazy (Mi estudio, Perfil, Flashcards…) abren sin señal aunque nunca se hayan
+    visitado online; antes quedaban en gris porque su chunk no estaba cacheado;
   - **cache-first** para el shell: `/assets/` (build de Vite con hash), `/icons/`, `/logo.jpg`,
     `/manifest.webmanifest` y las fuentes de Google;
   - **network-first** para navegaciones: sin red muestra el shell guardado;

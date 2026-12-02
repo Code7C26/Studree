@@ -13,12 +13,32 @@
  * `activate` y el navegador reemplaza el SW con la próxima visita.
  */
 
-const CACHE = 'studree-shell-v2'
+const CACHE = 'studree-shell-v3'
 
 /** Si la red no contesta en este tiempo, se abre el shell guardado. */
 const NAV_TIMEOUT_MS = 8000
 
 const SHELL = ['/', '/logo.jpg', '/icons/icon-192.png', '/icons/icon-512.png', '/manifest.webmanifest']
+
+/**
+ * Además del shell, se guardan TODOS los archivos del build (`sw-assets.json`,
+ * que genera `vite.config.js`). Así las páginas lazy (Mi estudio, Perfil,
+ * Flashcards…) abren sin señal aunque nunca se hayan visitado online.
+ */
+async function precache() {
+  const cache = await caches.open(CACHE)
+  await cache.addAll(SHELL)
+  try {
+    const response = await fetch('/sw-assets.json', { cache: 'no-cache' })
+    if (!response.ok) return
+    const files = await response.json()
+    if (!Array.isArray(files)) return
+    // Un archivo que falle no invalida la instalación: el resto queda cacheado.
+    await Promise.all(files.map((file) => cache.add(file).catch(() => {})))
+  } catch {
+    // Sin lista (build vieja o sin conexión): alcanza con el shell.
+  }
+}
 
 /** Orígenes cuyas respuestas sí se pueden guardar en cache (fuentes). */
 const CACHEABLE_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com']
@@ -27,7 +47,7 @@ const isCacheablePath = (pathname) =>
   pathname.startsWith('/assets/') || pathname.startsWith('/icons/') || pathname === '/logo.jpg' || pathname === '/manifest.webmanifest'
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()))
+  event.waitUntil(precache().then(() => self.skipWaiting()))
 })
 
 self.addEventListener('activate', (event) => {
