@@ -51,6 +51,8 @@ export default {
   },
   picker: {
     title: 'About what? · {action}',
+    focusLabel: 'Anything in particular? (optional)',
+    focusPlaceholder: 'E.g.: only Mitosis and Meiosis, or the sheets from 10/12 and 10/15',
     cancel: 'Cancel',
   },
   result: {
@@ -58,7 +60,7 @@ export default {
     stop: 'Stop',
     close: 'Close',
   },
-  scope: { sheet: 'This sheet', subject: 'This subject', career: 'The space', all: 'All my subjects' },
+  scope: { sheet: 'This sheet', sheetOn: 'This sheet · {date}', subject: 'This subject', career: 'The space', all: 'All my subjects' },
   notices: {
     noScope: 'Open a subject to ask the Sprout (or go Premium to ask about all of them).',
     noContext: 'Open the subject’s folder to apply the change.',

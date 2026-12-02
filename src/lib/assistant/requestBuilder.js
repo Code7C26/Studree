@@ -6,6 +6,7 @@
 import { FEATURES, MAX } from '../../../supabase/functions/assistant/config.js'
 import { QUIZ_ACTIONS } from './quizSession.js'
 import { getLang, tIn } from '../i18n/index.js'
+import { formatSheetDay } from '../format/sheetDate.js'
 
 /**
  * @typedef {'sheet'|'subject'|'career'|'all'} ScopeType
@@ -113,7 +114,33 @@ export function lockedActionMessage(action, plan, lang = getLang()) {
  * @returns {ScopeOption[]}
  */
 export function actionScopeOptions(context, plan, lang = getLang()) {
-  return scopeOptions(context, plan, lang).filter((option) => option.value !== 'all')
+  return scopeOptions(context, plan, lang)
+    .filter((option) => option.value !== 'all')
+    // "Esta hoja · 12/10": que se vea cuál es la hoja activa.
+    .map((option) =>
+      option.value === 'sheet' && context?.sheetCreatedAt
+        ? { ...option, label: tIn(lang, 'assistant.scope.sheetOn', { date: formatSheetDay(context.sheetCreatedAt, lang) }) }
+        : option,
+    )
+}
+
+/**
+ * Acciones que aceptan un pedido en particular ("solo Mitosis", "las hojas del
+ * 12/10 y 15/10"): el servidor lo suma como "Pedido del usuario" junto a las hojas.
+ */
+export const FOCUS_ACTIONS = ['summary', 'quiz']
+
+/**
+ * Campos extra del pedido con lo que el usuario escribió en "¿Algo en
+ * particular?": `{message}` recortado a `MAX.message`, o `{}` si está vacío o
+ * la acción no lo usa.
+ * @param {string} action
+ * @param {string|null|undefined} focus
+ * @returns {{message?: string}}
+ */
+export function focusFields(action, focus) {
+  const text = String(focus ?? '').trim().slice(0, MAX.message)
+  return text && FOCUS_ACTIONS.includes(action) ? { message: text } : {}
 }
 
 /**

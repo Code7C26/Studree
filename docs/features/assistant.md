@@ -283,6 +283,14 @@ del proveedor ni la clave).
   abiertos avisa "Abrí una hoja, una materia o un espacio para usar esta función." (`pickScope`).
   Ya no hay alcance fijo por acción (se borró `actionScope`): el servidor acepta los tres alcances en
   todas las acciones.
+- **"¿Algo en particular?" (2026-12-02):** en "Resumir" y "Tomame examen" (`FOCUS_ACTIONS`) el
+  "¿Sobre qué?" suma un campo opcional ("solo Mitosis y Meiosis", "las hojas del 12/10 y 15/10").
+  `focusFields` lo manda como `message` (recortado a `MAX.message`) y el servidor ya lo suma al
+  pedido como "Pedido del usuario" junto a las hojas: **no hubo cambios en la Edge Function**. Es un
+  pedido al modelo, no un filtro: las fuentes siguen siendo las del alcance (con "Esta materia", las
+  hojas más recientes hasta `MAX.quizSourceChars`), y el título guardado en Mi estudio no cambia.
+  "Esta hoja" muestra la fecha de la hoja activa ("Esta hoja · 12/10"): la carpeta publica
+  `sheetCreatedAt` en `assistantBridge`.
 - **Las acciones no dejan rastro en el chat (2026-12-02):** los chips y la corrección de la prueba
   (`quiz_grade`) corren con `run({ silent: true })`: el chat queda ocupado con `markBusy` (sin
   mensaje del usuario ni turno nuevo) y el texto y las propuestas de la respuesta

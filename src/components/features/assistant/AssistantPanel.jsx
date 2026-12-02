@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAssistant } from '../../../hooks/useAssistant.js'
 import { chatMood } from '../../../lib/assistant/chatState.js'
-import { actionLabel, MAX_MESSAGE, lockedActionMessage } from '../../../lib/assistant/requestBuilder.js'
+import { actionLabel, MAX_MESSAGE, lockedActionMessage, FOCUS_ACTIONS } from '../../../lib/assistant/requestBuilder.js'
 import { QUIZ_ACTIONS, quizOpenReason, blocksNewQuiz, canRetrySave } from '../../../lib/assistant/quizSession.js'
 import { Icon } from '../../ui/Icon'
 import { ActionResultWindow } from './ActionResultWindow'
@@ -53,6 +53,12 @@ export function AssistantPanel({ open, focusSignal, onClose, onMood }) {
   } = useAssistant()
   // Acción tocada que espera que el usuario elija sobre qué (hoja, materia o espacio).
   const [picking, setPicking] = useState(/** @type {string|null} */ (null))
+  // "¿Algo en particular?" del resumen y la prueba (temas u hojas); se limpia al lanzar o cancelar.
+  const [focus, setFocus] = useState('')
+  const closePicker = () => {
+    setPicking(null)
+    setFocus('')
+  }
   // Con una prueba sin terminar no se puede pedir otra: la reemplazaría (respuestas perdidas y cupo gastado).
   const quizOpen = blocksNewQuiz(quizSession)
   // La prueba se abre sola en su ventana apenas llega; "Salir" la esconde sin perderla.
@@ -193,7 +199,14 @@ export function AssistantPanel({ open, focusSignal, onClose, onMood }) {
                 aria-describedby={quizBlocked ? 'brote-quiz-open-hint' : undefined}
                 aria-expanded={locked ? undefined : picking === action}
                 // Bloqueada por el plan: avisa enseguida. Si no, primero se elige sobre qué.
-                onClick={() => (locked ? runAction(action) : setPicking((p) => (p === action ? null : action)))}
+                onClick={() => {
+                  if (locked) {
+                    runAction(action)
+                    return
+                  }
+                  if (picking === action) closePicker()
+                  else setPicking(action)
+                }}
                 className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs transition-colors hover:border-accent/60 hover:text-text disabled:opacity-50 ${
                   picking === action ? 'border-accent/60 text-text' : 'border-border text-text-muted'
                 }`}
@@ -208,6 +221,19 @@ export function AssistantPanel({ open, focusSignal, onClose, onMood }) {
         {picking && (
           <div role="group" aria-label={t('assistant.picker.title', { action: actionLabel(picking) })} className="space-y-1.5 rounded-lg border border-border bg-surface-2 p-2">
             <p className="text-xs text-text-muted">{t('assistant.picker.title', { action: actionLabel(picking) })}</p>
+            {FOCUS_ACTIONS.includes(picking) && actionScopeOptions.length > 0 && (
+              <label className="block space-y-1 text-xs text-text-muted">
+                <span>{t('assistant.picker.focusLabel')}</span>
+                <input
+                  type="text"
+                  value={focus}
+                  maxLength={MAX_MESSAGE}
+                  onChange={(event) => setFocus(event.target.value)}
+                  placeholder={t('assistant.picker.focusPlaceholder')}
+                  className="w-full rounded-md border border-border bg-surface px-2 py-1 text-xs text-text placeholder:text-text-muted"
+                />
+              </label>
+            )}
             {actionScopeOptions.length === 0 ? (
               <p className="text-xs text-text-muted">{t('assistant.notices.pickScope')}</p>
             ) : (
@@ -219,8 +245,9 @@ export function AssistantPanel({ open, focusSignal, onClose, onMood }) {
                     disabled={option.locked || state.busy || (quizOpen && QUIZ_ACTIONS.includes(picking))}
                     onClick={() => {
                       const action = picking
-                      setPicking(null)
-                      runAction(action, option.value)
+                      const text = focus
+                      closePicker()
+                      runAction(action, option.value, text)
                     }}
                     className="inline-flex items-center gap-1 rounded-md border border-border bg-surface px-2.5 py-1 text-xs text-text transition-colors hover:border-accent/60 disabled:opacity-50"
                   >
@@ -230,7 +257,7 @@ export function AssistantPanel({ open, focusSignal, onClose, onMood }) {
                 ))}
               </div>
             )}
-            <button type="button" onClick={() => setPicking(null)} className="text-xs text-text-muted underline-offset-2 hover:text-text hover:underline">
+            <button type="button" onClick={closePicker} className="text-xs text-text-muted underline-offset-2 hover:text-text hover:underline">
               {t('assistant.picker.cancel')}
             </button>
           </div>

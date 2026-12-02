@@ -423,6 +423,8 @@ function SubjectFolder({ subjectId }) {
 
   const activeSheet = sheetOfEditor(activeEditor)
   const activeSheetId = activeSheet && !isLocalSheet(activeSheet) ? activeSheet.id : null
+  // Fecha de la hoja activa: el Brote la muestra en "Esta hoja · 12/10".
+  const activeSheetCreatedAt = activeSheetId ? activeSheet.created_at ?? null : null
 
   /** Selección no vacía del editor activo, en una hoja ya guardada. */
   const getSelection = useCallback(() => {
@@ -461,12 +463,13 @@ function SubjectFolder({ subjectId }) {
       // El nombre de la carrera no se carga en la carpeta; para el alcance alcanza el id.
       career: subject.career_id ? { id: subject.career_id, name: '' } : null,
       sheetId: activeSheetId,
+      sheetCreatedAt: activeSheetCreatedAt,
       getSelection,
       apply,
     })
     // Al irse de la carpeta el Brote se queda sin contexto (no puede aplicar nada).
     return () => assistantBridge.set(null)
-  }, [subject, activeSheetId, getSelection, apply])
+  }, [subject, activeSheetId, activeSheetCreatedAt, getSelection, apply])
 
   // Al irse de la carpeta (se remonta por materia: `key={subjectId}`): un atajo
   // encolado que el panel todavía no tomó no puede dispararse después en otra

@@ -23,6 +23,7 @@
  * @property {{id: string, name: string}|null} subject
  * @property {{id: string, name: string}|null} career
  * @property {string|null} sheetId
+ * @property {string|null} [sheetCreatedAt]  `created_at` de la hoja activa (el Brote muestra su fecha en "Esta hoja").
  * @property {() => Selection|null} getSelection
  * @property {(proposal: Proposal) => ApplyResult} apply
  */

@@ -167,3 +167,30 @@ test('blockNotice: el aviso de cada motivo, y el de la tarjeta de un atajo cuand
   assert.equal(blockNotice('quiz_open', { lang: 'es' }), 'Terminá o descartá la prueba abierta para pedir otra.')
   assert.equal(blockNotice('otro', { lang: 'es' }), undefined)
 })
+
+import { focusFields, FOCUS_ACTIONS } from './requestBuilder.js'
+
+test('actionScopeOptions: "Esta hoja" lleva la fecha de la hoja activa si se conoce', () => {
+  const withDate = { ...ctx, sheetCreatedAt: '2026-10-12T15:00:00Z' }
+  assert.equal(actionScopeOptions(withDate, 'premium', 'es')[0].label, 'Esta hoja · 12/10')
+  assert.equal(actionScopeOptions(withDate, 'premium', 'en')[0].label, 'This sheet · 10/12')
+  assert.equal(actionScopeOptions(ctx, 'premium', 'es')[0].label, 'Esta hoja')
+})
+
+test('focusFields: solo resumen y prueba llevan el pedido en particular, recortado y sin vacíos', () => {
+  assert.deepEqual(FOCUS_ACTIONS, ['summary', 'quiz'])
+  assert.deepEqual(focusFields('summary', '  solo Mitosis  '), { message: 'solo Mitosis' })
+  assert.deepEqual(focusFields('quiz', 'las hojas del 12/10 y 15/10'), { message: 'las hojas del 12/10 y 15/10' })
+  assert.deepEqual(focusFields('summary', '   '), {})
+  assert.deepEqual(focusFields('quiz', null), {})
+  assert.deepEqual(focusFields('gaps', 'solo Mitosis'), {})
+  assert.equal(focusFields('summary', 'x'.repeat(MAX_MESSAGE + 10)).message.length, MAX_MESSAGE)
+})
+
+test('un resumen o una prueba con pedido en particular pasan la validación del servidor', () => {
+  for (const action of FOCUS_ACTIONS) {
+    const r = validateRequest({ action, ...focusFields(action, 'solo Mitosis'), history: [], mode: 'notes', scope: buildScope('subject', ctx) })
+    assert.equal(r.ok, true, action)
+    assert.equal(r.value.message, 'solo Mitosis')
+  }
+})

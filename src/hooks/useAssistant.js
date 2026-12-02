@@ -35,7 +35,7 @@ import {
 import { createRequestSlot } from '../lib/assistant/requestSlot.js'
 import {
   MAX_MESSAGE, actionScopeOptions, blockReason, buildHistory, buildRequest, buildScope, lockedActionMessage,
-  resolveScopeType, scopeOptions, blockNotice, RESULT_WINDOW_ACTIONS,
+  resolveScopeType, scopeOptions, blockNotice, RESULT_WINDOW_ACTIONS, focusFields,
 } from '../lib/assistant/requestBuilder.js'
 import { t } from '../lib/i18n/index.js'
 import { useI18n } from './useI18n.js'
@@ -136,7 +136,7 @@ function applyInFolder(context, proposal) {
  *   scopeOptions: ScopeOption[],
  *   actionScopeOptions: ScopeOption[],
  *   send: (text: string) => boolean,
- *   runAction: (action: string, scopeType?: ScopeType|null) => void,
+ *   runAction: (action: string, scopeType?: ScopeType|null, focus?: string) => void,
  *   actionResult: ActionResult|null,
  *   closeActionResult: () => void,
  *   acceptResultProposal: (id: string) => void,
@@ -473,8 +473,9 @@ export function useAssistant() {
      * materia o espacio). No deja rastro en el chat (`silent`).
      * @param {string} action
      * @param {ScopeType|null} [scopeType]
+     * @param {string} [focus]  "¿Algo en particular?" (resumen y prueba): va como pedido del usuario.
      */
-    (action, scopeType = null) => {
+    (action, scopeType = null, focus = '') => {
       const locked = lockedActionMessage(action, plan)
       if (locked) {
         setState((s) => setNotice(s, locked))
@@ -490,7 +491,7 @@ export function useAssistant() {
         setState((s) => setNotice(s, notice('pickScope')))
         return
       }
-      run({ fields: { action }, scopeOverride: scopeValue, silent: true })
+      run({ fields: { action, ...focusFields(action, focus) }, scopeOverride: scopeValue, silent: true })
     },
     [plan, context, run, actionOptions],
   )

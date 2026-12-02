@@ -51,6 +51,8 @@ export default {
   },
   picker: {
     title: '¿Sobre qué? · {action}',
+    focusLabel: '¿Algo en particular? (opcional)',
+    focusPlaceholder: 'Ej.: solo Mitosis y Meiosis, o las hojas del 12/10 y 15/10',
     cancel: 'Cancelar',
   },
   result: {
@@ -58,7 +60,7 @@ export default {
     stop: 'Detener',
     close: 'Cerrar',
   },
-  scope: { sheet: 'Esta hoja', subject: 'Esta materia', career: 'El espacio', all: 'Todas mis materias' },
+  scope: { sheet: 'Esta hoja', sheetOn: 'Esta hoja · {date}', subject: 'Esta materia', career: 'El espacio', all: 'Todas mis materias' },
   notices: {
     noScope: 'Abrí una materia para preguntarle al Brote (o pasate a Premium para preguntar sobre todas).',
     noContext: 'Abrí la carpeta de la materia para aplicar el cambio.',
