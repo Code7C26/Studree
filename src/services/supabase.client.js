@@ -23,6 +23,51 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
  */
 export const isSupabaseConfigured = Boolean(url && anonKey)
 
+/** Sin señal (o sin respuesta a los 10 s) la consulta falla y los services caen a la cache. */
+const REQUEST_TIMEOUT_MS = 10_000
+
+/**
+ * `fetch` con corte para que, sin wifi, la app no se quede cargando: Supabase
+ * rechaza enseguida y `crudService` devuelve lo guardado en `localStorage`
+ * (ADR-007). También cubre el caso de wifi conectado pero sin internet, donde
+ * `navigator.onLine` miente y el pedido quedaría colgado.
+ *
+ * @param {RequestInfo|URL} input
+ * @param {RequestInit} [init]
+ * @returns {Promise<Response>}
+ */
+function fetchWithTimeout(input, init = {}) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return Promise.reject(new TypeError('Failed to fetch: offline'))
+  }
+
+  const controller = new AbortController()
+  let timedOut = false
+  const timer = setTimeout(() => {
+    timedOut = true
+    controller.abort()
+  }, REQUEST_TIMEOUT_MS)
+
+  const outer = init.signal
+  const onAbort = () => controller.abort()
+  if (outer) {
+    if (outer.aborted) controller.abort()
+    else outer.addEventListener('abort', onAbort, { once: true })
+  }
+
+  return fetch(input, { ...init, signal: controller.signal })
+    .catch((error) => {
+      // El corte lo hizo el reloj (no quien pidió): se reporta como falla de red
+      // para que `translateError` lo muestre como "sin conexión".
+      if (timedOut) throw new TypeError('Failed to fetch: timeout')
+      throw error
+    })
+    .finally(() => {
+      clearTimeout(timer)
+      outer?.removeEventListener('abort', onAbort)
+    })
+}
+
 /**
  * Instancia única del cliente, o `null` si faltan las variables de entorno.
  * @type {import('@supabase/supabase-js').SupabaseClient | null}
@@ -33,6 +78,7 @@ export const supabase = isSupabaseConfigured
         persistSession: true,
         autoRefreshToken: true,
       },
+      global: { fetch: fetchWithTimeout },
     })
   : null
 

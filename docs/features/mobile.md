@@ -45,6 +45,11 @@
 - `useFolder` pasa `onCached` a `sheetsService.list` y cachea la materia en
   `cacheKey('subject', <id>)`: ante fallo de red muestra lo guardado (`nextFolderSheets`
   conserva lo de pantalla ante error; probado en `lib/editor/folderSheets.test.js`).
+- **Sin señal no se espera a Supabase:** el cliente
+  (`services/supabase.client.js`) usa un `fetch` con corte. Con `navigator.onLine === false`
+  rechaza al instante; con wifi sin internet aborta a los 10 s. Así cada pantalla cae rápido a
+  su cache en vez de quedar cargando (antes, abrir varias cosas sin wifi dejaba la app trabada).
+  La navegación del `sw.js` también corta a los 8 s y abre el shell guardado.
 - `useExplorerTree` arma el árbol con la cache cuando la red falla: `crudService.list`
   devuelve lo guardado con el error, y si hay carreras se pintan igual (si no, el explorador
   quedaría vacío y no se podría navegar a una materia sin señal).

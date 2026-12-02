@@ -15,6 +15,9 @@
 
 const CACHE = 'studree-shell-v2'
 
+/** Si la red no contesta en este tiempo, se abre el shell guardado. */
+const NAV_TIMEOUT_MS = 8000
+
 const SHELL = ['/', '/logo.jpg', '/icons/icon-192.png', '/icons/icon-512.png', '/manifest.webmanifest']
 
 /** Orígenes cuyas respuestas sí se pueden guardar en cache (fuentes). */
@@ -44,10 +47,16 @@ self.addEventListener('fetch', (event) => {
   const sameOrigin = url.origin === self.location.origin
   if (!sameOrigin && !CACHEABLE_HOSTS.includes(url.hostname)) return
 
-  // Navegación: red primero; sin red, el shell guardado.
+  // Navegación: red primero; sin red (o si no contesta), el shell guardado.
+  // El corte importa con wifi sin internet, donde el pedido quedaría colgado.
   if (request.mode === 'navigate') {
+    let timer = null
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('navigation timeout')), NAV_TIMEOUT_MS)
+    })
+    const network = fetch(request).finally(() => clearTimeout(timer))
     event.respondWith(
-      fetch(request)
+      Promise.race([network, timeout])
         .then((response) => {
           if (response.ok) {
             const copy = response.clone()

@@ -6,6 +6,20 @@
 
 ---
 
+## [0.26.17] — 2026-12-02
+
+### Fixed — Abrir varias cosas sin señal ya no traba la app
+
+> Request: "si abro varias cosas como que se termina trabando y no me muestra nada" (probando sin wifi).
+
+- `src/services/supabase.client.js`: `fetch` con corte para el cliente de Supabase. Sin
+  conexión rechaza al instante; con wifi sin internet aborta a los 10 s. Los services caen a
+  la cache (`localStorage`, ADR-007) en lugar de dejar las pantallas cargando.
+- `public/sw.js`: la navegación corta a los 8 s y sirve el shell cacheado si la red no contesta.
+- `docs/features/mobile.md`: se documenta el corte de red.
+
+---
+
 ## [0.26.16] — 2026-12-02
 
 ### Fixed — El explorador navegable sin señal
