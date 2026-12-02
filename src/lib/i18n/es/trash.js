@@ -10,7 +10,7 @@ export default {
   purgeTitle: 'Borrar para siempre',
   purge: 'Borrar para siempre',
   restore: 'Restaurar',
-  kinds: { career: 'Carrera', subject: 'Materia', sheet: 'Hoja' },
+  kinds: { career: 'Espacio', subject: 'Materia', sheet: 'Hoja' },
   from: 'De {where}',
   deletesToday: 'se borra hoy',
   deletesIn: { one: 'se borra en {count} día', other: 'se borra en {count} días' },

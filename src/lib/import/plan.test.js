@@ -107,7 +107,7 @@ test('summarizePlan y describeSummary', () => {
   })
   const summary = summarizePlan(p)
   assert.deepEqual(summary, { newCareers: 1, newSubjects: 2, sheets: 2, duplicates: 0, media: 1, skipped: 0 })
-  assert.equal(describeSummary(summary), 'Se van a crear 1 carrera, 2 materias, 2 hojas y 1 adjunto.')
+  assert.equal(describeSummary(summary), 'Se van a crear 1 espacio, 2 materias, 2 hojas y 1 adjunto.')
   assert.equal(
     describeSummary({ newCareers: 0, newSubjects: 0, sheets: 3, duplicates: 2, media: 0, skipped: 0 }),
     'Se van a crear 3 hojas. 2 hojas ya existen y se saltean.',
@@ -156,11 +156,11 @@ test('en inglés: el resumen, los motivos de salteo y el nombre de reserva', () 
   const summary = { newCareers: 2, newSubjects: 5, sheets: 40, media: 12, duplicates: 3, skipped: 1 }
   assert.equal(
     describeSummary(summary, 'es'),
-    'Se van a crear 2 carreras, 5 materias, 40 hojas y 12 adjuntos. 3 hojas ya existen y se saltean. 1 archivo no se importa.',
+    'Se van a crear 2 espacios, 5 materias, 40 hojas y 12 adjuntos. 3 hojas ya existen y se saltean. 1 archivo no se importa.',
   )
   assert.equal(
     describeSummary(summary, 'en'),
-    'This will create 2 careers, 5 subjects, 40 sheets and 12 attachments. 3 sheets already exist and will be skipped. 1 file will not be imported.',
+    'This will create 2 spaces, 5 subjects, 40 sheets and 12 attachments. 3 sheets already exist and will be skipped. 1 file will not be imported.',
   )
   assert.equal(describeSummary({ ...summary, newCareers: 0, newSubjects: 0, sheets: 0, media: 0, duplicates: 0, skipped: 0 }, 'en'), 'There are no new sheets to import.')
   assert.equal(plan([md('vacio.md', '')], { lang: 'en' }).skipped[0].reason, 'It is empty.')

@@ -3,7 +3,7 @@ export default {
   login: {
     signinTitle: 'Sign in to ',
     signupTitle: 'Create an account on ',
-    subtitle: 'Your careers and notes are saved to your account.',
+    subtitle: 'Your spaces and notes are saved to your account.',
     submitSignin: 'Sign in',
     submitSignup: 'Create account',
     switchToSignup: "Don't have an account? Create one",

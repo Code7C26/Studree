@@ -21,7 +21,7 @@ export default {
     wrote: 'You wrote {when}',
     keepWriting: 'Keep writing',
     empty: 'You have not written anything yet.',
-    goCareers: 'Go to my careers',
+    goCareers: 'Go to my spaces',
     subjectFallback: 'Subject',
   },
   nextDate: {

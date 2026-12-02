@@ -36,7 +36,7 @@ export default {
     period: { day: 'hoy', month: 'este mes' },
   },
   actions: {
-    summary: 'Resumir materia',
+    summary: 'Resumir',
     quiz: 'Tomame examen',
     weak_review: 'Repaso de errores',
     study_plan: 'Plan de estudio',
@@ -49,7 +49,16 @@ export default {
     connections: 'Las conexiones entre temas son parte de Premium.',
     generic: 'Es parte de Premium.',
   },
-  scope: { sheet: 'Esta hoja', subject: 'Esta materia', career: 'La carrera', all: 'Todas mis materias' },
+  picker: {
+    title: '¿Sobre qué? · {action}',
+    cancel: 'Cancelar',
+  },
+  result: {
+    title: '{action} · {scope}',
+    stop: 'Detener',
+    close: 'Cerrar',
+  },
+  scope: { sheet: 'Esta hoja', subject: 'Esta materia', career: 'El espacio', all: 'Todas mis materias' },
   notices: {
     noScope: 'Abrí una materia para preguntarle al Brote (o pasate a Premium para preguntar sobre todas).',
     noContext: 'Abrí la carpeta de la materia para aplicar el cambio.',
@@ -57,11 +66,10 @@ export default {
     inlineBusy: 'El Brote está respondiendo en el chat: probá cuando termine.',
     cancelled: 'Cortaste la respuesta.',
     applyFailed: 'No se pudo aplicar el cambio.',
-    gradeLabel: 'Corregí mis respuestas de desarrollo',
     gradeFailed: 'No se pudieron corregir las respuestas de desarrollo.',
     topicsNotUpdated: 'Guardé el examen, pero no pude actualizar tus temas flojos.',
     submitFailed: 'Algo falló al corregir o guardar la prueba. Probá de nuevo más tarde.',
-    noSubject: 'Abrí una materia para detectar sus huecos.',
+    pickScope: 'Abrí una hoja, una materia o un espacio para usar esta función.',
     quizOpen: 'Terminá o descartá la prueba abierta para pedir otra.',
   },
   errors: {
@@ -72,7 +80,7 @@ export default {
     unconfigured: 'El asistente todavía no está configurado (faltan las claves de la función).',
     unexpected: 'Ocurrió un error inesperado en el Brote.',
     feature: {
-      allScope: 'Preguntar sobre toda la carrera o todas tus materias es parte de Premium.',
+      allScope: 'Preguntar sobre todo el espacio o todas tus materias es parte de Premium.',
       weakReview: 'El repaso de temas flojos es parte de Premium.',
       studyPlan: 'El plan de estudio es parte de Premium.',
       connections: 'Las conexiones entre temas son parte de Premium.',
@@ -155,7 +163,7 @@ export default {
     unanswered: 'Sin responder',
     titleReview: 'Repaso de errores',
     titleExam: 'Examen',
-    titleCareer: 'Toda la carrera',
+    titleCareer: 'Todo el espacio',
     titleAll: 'Todas mis materias',
     ungraded: {
       one: 'Una pregunta de desarrollo no se pudo corregir y no cuenta en el puntaje.',

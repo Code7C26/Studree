@@ -9,8 +9,8 @@ export default {
     allSubjects: 'All subjects',
     emptySummariesTitle: 'No summaries',
     emptyQuizzesTitle: 'No exams',
-    emptySummaries: 'You have no summaries yet. Ask the Sprout for one with “Summarize subject”.',
-    emptySummariesSubject: 'You have no summaries of this subject yet. Ask the Sprout for one with “Summarize subject”.',
+    emptySummaries: 'You have no summaries yet. Ask the Sprout for one with “Summarize”.',
+    emptySummariesSubject: 'You have no summaries of this subject yet. Ask the Sprout for one with “Summarize”.',
     emptyQuizzes: 'You have no exams yet. Ask the Sprout for one with “Quiz me”.',
     emptyQuizzesSubject: 'You have no exams of this subject yet. Ask the Sprout for one with “Quiz me”.',
     deleteSummaryLabel: 'Delete summary: {title}',
@@ -29,7 +29,7 @@ export default {
     previousExam: 'Previous exam',
     previousExamWhere: 'Previous exam · {where}',
     thisSubject: 'This subject',
-    scopeFallback: { sheet: 'a sheet', subject: 'a subject', career: 'the whole career', all: 'all my subjects' },
+    scopeFallback: { sheet: 'a sheet', subject: 'a subject', career: 'the whole space', all: 'all my subjects' },
   },
   summary: {
     download: 'Download PDF',
@@ -48,7 +48,7 @@ export default {
     external: 'Includes outside knowledge',
     basedOnAll: { one: 'based on {count} sheet', other: 'based on {count} sheets' },
     basedOnSome: { one: 'based on {sheets} of {count} sheet', other: 'based on {sheets} of {count} sheets' },
-    scope: { sheet: 'One sheet', subject: 'One subject', career: 'The whole career', all: 'All my subjects' },
+    scope: { sheet: 'One sheet', subject: 'One subject', career: 'The whole space', all: 'All my subjects' },
     title: 'Summary · {name}',
   },
   record: {

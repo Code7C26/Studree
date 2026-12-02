@@ -27,7 +27,7 @@ export default {
     pay: 'Pay {price}',
     processing: 'Processing payment…',
     doneTitle: "You're Premium now",
-    doneText: 'The Sprout now reads your whole career, with no limit on summaries or quizzes.',
+    doneText: 'The Sprout now reads your whole space, with no limit on summaries or quizzes.',
     goApp: 'Go to Studree',
     close: 'Close',
     retry: 'Try again',

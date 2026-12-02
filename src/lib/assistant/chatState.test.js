@@ -261,3 +261,23 @@ test('toolStatus: texto de la herramienta que usa el modelo, en cada idioma', ()
   assert.equal(toolStatus('propose_append', 'en'), 'Preparing a proposal…')
   assert.equal(toolStatus('otra', 'en'), 'Thinking…')
 })
+
+import { markBusy, isResultEvent } from './chatState.js'
+
+test('markBusy deja el chat ocupado sin sumar mensajes ni turno', () => {
+  const before = addUserMessage(initialChat(), 'hola')
+  const s = markBusy({ ...finishRequest(before), error: 'x', notice: 'n', truncated: true })
+  assert.equal(s.busy, true)
+  assert.deepEqual(s.messages, before.messages)
+  assert.equal(s.turn, before.turn)
+  assert.equal(s.error, null)
+  assert.equal(s.notice, null)
+  assert.equal(s.truncated, false)
+})
+
+test('isResultEvent: el texto y las propuestas de una acción van a su ventana, no al chat', () => {
+  assert.equal(isResultEvent({ type: 'text', delta: 'a' }), true)
+  assert.equal(isResultEvent({ type: 'proposal', proposal: {} }), true)
+  for (const type of ['tool', 'summary', 'quiz', 'grades', 'usage', 'error', 'done']) assert.equal(isResultEvent({ type }), false)
+  assert.equal(isResultEvent(null), false)
+})

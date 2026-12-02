@@ -95,10 +95,8 @@ export function streamErrorText(event, lang = getLang()) {
 }
 
 /**
- * Suma el mensaje del usuario y deja el chat ocupado. También se usa para las
- * acciones lanzadas desde un chip (sin texto escrito): el texto es la etiqueta
- * visible del chip ("Resumir materia"), así el pedido queda a la vista y el
- * chat queda ocupado igual.
+ * Suma el mensaje del usuario y deja el chat ocupado. Las acciones de los
+ * chips NO pasan por acá (no dejan rastro): usan `markBusy`.
  * @param {ChatState} state @param {string} text @returns {ChatState}
  */
 export function addUserMessage(state, text) {
@@ -113,6 +111,26 @@ export function addUserMessage(state, text) {
     notice: null,
     truncated: false,
   }
+}
+
+/**
+ * Deja el chat ocupado SIN sumar mensajes: lo usan las acciones de los chips
+ * (resumen, prueba, plan…), que no dejan rastro en la conversación. Limpia el
+ * aviso, el error y el resumen anterior, como un pedido nuevo.
+ * @param {ChatState} state @returns {ChatState}
+ */
+export function markBusy(state) {
+  return { ...state, busy: true, status: null, error: null, notice: null, truncated: false }
+}
+
+/**
+ * Eventos de una acción de chip que van a su ventana y nunca al chat: el texto
+ * del modelo y las propuestas.
+ * @param {{type?: string}|null} event
+ * @returns {boolean}
+ */
+export function isResultEvent(event) {
+  return event?.type === 'text' || event?.type === 'proposal'
 }
 
 /** @param {ChatState} state @param {string} delta @returns {ChatState} */

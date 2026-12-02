@@ -10,7 +10,7 @@ export default {
   purgeTitle: 'Delete forever',
   purge: 'Delete forever',
   restore: 'Restore',
-  kinds: { career: 'Career', subject: 'Subject', sheet: 'Sheet' },
+  kinds: { career: 'Space', subject: 'Subject', sheet: 'Sheet' },
   from: 'From {where}',
   deletesToday: 'deleted today',
   deletesIn: { one: 'deleted in {count} day', other: 'deleted in {count} days' },

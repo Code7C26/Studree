@@ -27,7 +27,7 @@ export default {
     pay: 'Pagar {price}',
     processing: 'Procesando el pago…',
     doneTitle: 'Ya sos Premium',
-    doneText: 'El Brote ahora lee toda tu carrera y no tiene tope de resúmenes ni de pruebas.',
+    doneText: 'El Brote ahora lee todo tu espacio y no tiene tope de resúmenes ni de pruebas.',
     goApp: 'Ir a Studree',
     close: 'Cerrar',
     retry: 'Probar de nuevo',

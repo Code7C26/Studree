@@ -9,7 +9,7 @@ export default {
     sheetNotFound: 'Sheet not found',
     opening: 'Opening…',
     maybeDeleted: 'It may have been deleted.',
-    backToCareer: 'Back to the career',
+    backToCareer: 'Back to the space',
     sheetCount: { one: '{count} sheet', other: '{count} sheets' },
     topicCount: { one: '{count} topic', other: '{count} topics' },
     topics: 'Topics',

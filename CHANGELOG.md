@@ -6,6 +6,41 @@
 
 ---
 
+## [0.27.0] — 2026-12-02
+
+### Changed — "Carreras" pasa a llamarse "Espacios"
+
+> Request: "deepseek estaba cambiando el nombre del apartado de carreras a espacios y no terminó, completa eso".
+
+- Textos en `src/lib/i18n/es/*` y `src/lib/i18n/en/*` (navegación, panel, formulario, explorador,
+  Inicio, perfil, importar/exportar, landing, planes, papelera, compartir, Brote): "carrera" →
+  "espacio" / "career" → "space". Tests de textos actualizados.
+- `careerMap.form.usesPrereqHint`: "requisitos entre sí, como en una carrera" (el "(espacio)" que
+  había quedado no tenía sentido).
+- Sin cambios en código, rutas (`/carreras`), tablas ni en el formato de export (`carrera:`).
+
+### Changed — Brote: elegir sobre qué antes de cada función y sin rastro en el chat
+
+> Request: "todas las funcionalidades del brote necesito que se pueda elegir antes de que se activen si es por
+> hoja, materia o toda la carrera. y que se borre el registro de lo que se hizo en el chat del brote".
+
+- `src/lib/assistant/requestBuilder.js`: `actionScopeOptions` (hoja, materia o espacio; el espacio
+  es Premium) y `RESULT_WINDOW_ACTIONS`; se borra `actionScope` (huecos y conexiones ya no tienen
+  alcance fijo).
+- `src/lib/assistant/chatState.js`: `markBusy` (ocupado sin mensaje) e `isResultEvent`.
+- `src/hooks/useAssistant.js`: `run({ silent })`, `runAction(action, scopeType)`, `actionResult`
+  con `closeActionResult`, `acceptResultProposal` y `rejectResultProposal`; la corrección de la
+  prueba también corre en silencio.
+- `src/components/features/assistant/AssistantPanel.jsx`: "¿Sobre qué?" al tocar un chip.
+- `src/components/features/assistant/ActionResultWindow.jsx` (nuevo): ventana del resultado de
+  Plan de estudio, Detectar huecos y Conexiones.
+- i18n: `assistant.picker`, `assistant.result`, `assistant.notices.pickScope`; "Resumir materia"
+  → "Resumir"; se borran `notices.noSubject` y `notices.gradeLabel` (ya no se usan).
+- Tests: `requestBuilder.test.js` y `chatState.test.js`.
+- `docs/features/assistant.md`: panel, elegir alcance y "sin rastro".
+
+---
+
 ## [0.26.18] — 2026-12-02
 
 ### Fixed — Mi estudio y Perfil abren sin señal

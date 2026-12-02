@@ -104,19 +104,23 @@ export function lockedActionMessage(action, plan, lang = getLang()) {
 }
 
 /**
- * Alcance fijo de las acciones que no usan el del panel: los huecos se buscan
- * en la materia abierta; las conexiones, en la carrera (o en todo, si no hay
- * carrera abierta).
- * @param {string} action
+ * Alcances que se ofrecen al tocar una acción (chip), antes de lanzarla: la
+ * hoja, la materia o el espacio abiertos (sin "todas mis materias"). Mismas
+ * reglas de plan que `scopeOptions` (el espacio es de Premium).
  * @param {import('./bridge.js').AssistantContext|null} context
- * @returns {{type: ScopeType, id?: string}|null|undefined}  `undefined` = usar
- *   el alcance del panel; `null` = la acción necesita una materia abierta.
+ * @param {'free'|'premium'} plan
+ * @param {string} [lang]
+ * @returns {ScopeOption[]}
  */
-export function actionScope(action, context) {
-  if (action === 'gaps') return buildScope('subject', context)
-  if (action === 'connections') return buildScope('career', context) ?? { type: 'all' }
-  return undefined
+export function actionScopeOptions(context, plan, lang = getLang()) {
+  return scopeOptions(context, plan, lang).filter((option) => option.value !== 'all')
 }
+
+/**
+ * Acciones cuyo resultado es texto (sin ventana propia como el resumen o la
+ * prueba): se muestran en su propia ventana y no quedan en el chat.
+ */
+export const RESULT_WINDOW_ACTIONS = ['study_plan', 'gaps', 'connections']
 
 /** Largo máximo del mensaje que acepta el servidor. */
 export const MAX_MESSAGE = MAX.message

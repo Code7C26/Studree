@@ -14,7 +14,7 @@ export default {
   revokeMessage: 'The link stops working for good. You can create a new one whenever you want.',
   revokeConfirm: 'Revoke',
   close: 'Close',
-  publicCareer: 'Program: {name}',
+  publicCareer: 'Space: {name}',
   readOnly: 'Read-only',
   loading: 'Loading subject…',
   notFoundTitle: 'This link is not available',

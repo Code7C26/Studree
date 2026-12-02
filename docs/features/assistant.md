@@ -39,8 +39,8 @@ Segunda etapa (spec § 5, Tarea 12):
 
 | Capacidad | Qué hace |
 |---|---|
-| Detectar huecos (`gaps`) | En la materia abierta, lista los temas que se mencionan pero nunca se desarrollan, citando la hoja por su fecha. |
-| Conexiones entre materias (`connections`, Premium) | En la carrera (o en todas las materias), busca conceptos que se repiten entre materias y explica cómo se conectan. |
+| Detectar huecos (`gaps`) | En la hoja, materia o espacio elegido, lista los temas que se mencionan pero nunca se desarrollan, citando la hoja por su fecha. |
+| Conexiones entre materias (`connections`, Premium) | En la hoja, materia o espacio elegido, busca conceptos que se repiten entre materias y explica cómo se conectan. |
 
 Ninguna de las dos suma herramientas: usan `list_subject_topics`, `read_sheet` y `search_notes`.
 
@@ -270,13 +270,28 @@ del proveedor ni la clave).
   (si se recordó abierto, no roba el foco al cargar la página); `Esc` cierra y el foco vuelve al
   Brote. Enter envía (no durante una composición IME); Shift+Enter hace salto de línea.
 - Controles: **modo** (Mis apuntes / Con conocimiento externo), **alcance** (Esta hoja, Esta
-  materia, La carrera, Todas mis materias; según lo que publique la carpeta en `assistantBridge`; los
-  de Premium salen deshabilitados con "(Premium)" para un usuario free) y **chips** "Resumir materia"
-  (`summary`), "Tomame examen" (`quiz`), "Repaso de errores" (`weak_review`), "Plan de estudio"
-  (`study_plan`), "Detectar huecos" (`gaps`) y "Conexiones entre materias" (`connections`).
-  `gaps` va siempre sobre la **materia abierta** y `connections` sobre la **carrera** (o todas
-  las materias si no hay carrera abierta), sin importar el alcance del panel (`actionScope`); sin
-  materia abierta, "Detectar huecos" avisa "Abrí una materia para detectar sus huecos.". Para
+  materia, El espacio, Todas mis materias; según lo que publique la carpeta en `assistantBridge`; los
+  de Premium salen deshabilitados con "(Premium)" para un usuario free; **solo lo usan los mensajes
+  escritos**) y **chips** "Resumir" (`summary`), "Tomame examen" (`quiz`), "Repaso de errores"
+  (`weak_review`), "Plan de estudio" (`study_plan`), "Detectar huecos" (`gaps`) y "Conexiones entre
+  materias" (`connections`).
+- **Elegir sobre qué antes de lanzar (2026-12-02):** tocar un chip no lo lanza: abre "¿Sobre qué?"
+  con **Esta hoja**, **Esta materia** o **Todo el espacio** (`actionScopeOptions`: las de
+  `scopeOptions` sin "Todas mis materias"; las que el contexto no tiene no aparecen y el espacio sale
+  con candado y "(Premium)" para free). Elegir una lanza `runAction(action, scopeType)` con ese
+  alcance (`buildScope`); "Cancelar" o tocar el chip de nuevo lo cierra. Sin hoja, materia ni espacio
+  abiertos avisa "Abrí una hoja, una materia o un espacio para usar esta función." (`pickScope`).
+  Ya no hay alcance fijo por acción (se borró `actionScope`): el servidor acepta los tres alcances en
+  todas las acciones.
+- **Las acciones no dejan rastro en el chat (2026-12-02):** los chips y la corrección de la prueba
+  (`quiz_grade`) corren con `run({ silent: true })`: el chat queda ocupado con `markBusy` (sin
+  mensaje del usuario ni turno nuevo) y el texto y las propuestas de la respuesta
+  (`isResultEvent`) nunca entran al chat ni al historial que se manda al modelo. El resumen y la
+  prueba se ven en sus ventanas, como antes (en el chat solo queda la línea para reabrirlas). El
+  texto de "Plan de estudio", "Detectar huecos" y "Conexiones" (`RESULT_WINDOW_ACTIONS`) va a
+  **`ActionResultWindow`** (reusa `QuizWindow`): título "{acción} · {alcance}", texto plano,
+  propuestas con Aceptar/Rechazar (`acceptResultProposal`/`rejectResultProposal`), estado y error.
+  Cerrarla descarta el resultado y, si todavía respondía, corta el pedido ("Detener"). Para
   free, "Repaso de errores", "Plan de estudio" y "Conexiones" muestran el aviso de Premium **sin llamar al servidor**
   (que igual lo rechaza con 403), como **nota neutra** (`notice`, `role="status"`): no es un error
   ni pone triste al Brote. Sin materia abierta, un usuario free no tiene alcance posible y el panel
@@ -309,8 +324,8 @@ del proveedor ni la clave).
 - **`useAssistant`** arma el `AssistantRequest` (`history` con `buildHistory`: últimos 20 turnos,
   cada uno recortado a 4000 caracteres), llama a `streamAssistant`, pasa cada evento por
   `reduceEvent` y al terminar aplica `finishRequest` (cubre corte del usuario, `usage` después de
-  `error` sin `done` y streams que terminan sin `done`). Una acción de chip muestra su etiqueta como
-  mensaje del usuario y deja el chat ocupado igual. `stop()` corta con `AbortController`; desmontar
+  `error` sin `done` y streams que terminan sin `done`). Una acción de chip no muestra nada en el
+  chat (`markBusy`; ver "Las acciones no dejan rastro"). `stop()` corta con `AbortController`; desmontar
   también corta. `useAssistantContext` lee `assistantBridge` con `useSyncExternalStore`.
 
 ## Atajos sobre el texto y propuestas en la hoja (Tarea 10)

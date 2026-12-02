@@ -1,8 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  buildHistory, scopeOptions, resolveScopeType, buildScope, lockedActionMessage, actionScope, MAX_MESSAGE,
-  requestMode, blockReason,
+  buildHistory, scopeOptions, resolveScopeType, buildScope, lockedActionMessage, actionScopeOptions, MAX_MESSAGE,
+  requestMode, blockReason, RESULT_WINDOW_ACTIONS,
 } from './requestBuilder.js'
 import { validateRequest } from '../../../supabase/functions/assistant/request.js'
 
@@ -84,22 +84,30 @@ test('chips de la segunda etapa: huecos libre, conexiones de Premium', () => {
   assert.equal(lockedActionMessage('connections', 'premium'), null)
 })
 
-test('actionScope: huecos va sobre la materia; conexiones sobre la carrera o todo; el resto usa el del panel', () => {
-  assert.deepEqual(actionScope('gaps', ctx), { type: 'subject', id: SUB })
-  assert.equal(actionScope('gaps', null), null, 'sin materia abierta no hay alcance')
-  assert.deepEqual(actionScope('connections', ctx), { type: 'career', id: CAR })
-  assert.deepEqual(actionScope('connections', { ...ctx, career: null }), { type: 'all' })
-  assert.deepEqual(actionScope('connections', null), { type: 'all' })
-  for (const action of ['chat', 'summary', 'quiz', 'weak_review', 'study_plan']) {
-    assert.equal(actionScope(action, ctx), undefined)
+test('actionScopeOptions: hoja, materia o espacio (sin "todas"); el espacio es de Premium', () => {
+  assert.deepEqual(
+    actionScopeOptions(ctx, 'free').map((o) => [o.value, o.locked]),
+    [['sheet', false], ['subject', false], ['career', true]],
+  )
+  assert.deepEqual(
+    actionScopeOptions(ctx, 'premium').map((o) => [o.value, o.locked]),
+    [['sheet', false], ['subject', false], ['career', false]],
+  )
+  assert.deepEqual(actionScopeOptions({ ...ctx, sheetId: null }, 'premium').map((o) => o.value), ['subject', 'career'])
+  assert.deepEqual(actionScopeOptions(null, 'premium'), [])
+})
+
+test('toda acción con cualquier alcance elegido pasa la validación del servidor', () => {
+  for (const action of ['summary', 'quiz', 'weak_review', 'study_plan', 'gaps', 'connections']) {
+    for (const type of ['sheet', 'subject', 'career']) {
+      const r = validateRequest({ action, message: '', history: [], mode: 'notes', scope: buildScope(type, ctx) })
+      assert.equal(r.ok, true, `${action} · ${type}`)
+    }
   }
 })
 
-test('los pedidos de huecos y conexiones pasan la validación del servidor', () => {
-  for (const action of ['gaps', 'connections']) {
-    const r = validateRequest({ action, message: '', history: [], mode: 'notes', scope: actionScope(action, ctx) })
-    assert.equal(r.ok, true)
-  }
+test('RESULT_WINDOW_ACTIONS: plan, huecos y conexiones (resumen y prueba tienen su ventana)', () => {
+  assert.deepEqual(RESULT_WINDOW_ACTIONS, ['study_plan', 'gaps', 'connections'])
 })
 
 test('Ruling R: quiz_grade siempre va en modo notes (nunca gasta el cupo externo)', () => {
@@ -145,8 +153,8 @@ test('etiquetas, alcances y avisos de Premium en cada idioma', () => {
   assert.equal(actionLabel('quiz', 'en'), 'Quiz me')
   assert.equal(lockedActionMessage('connections', 'free', 'en'), 'Connections between topics are part of Premium.')
   const labels = scopeOptions(ctx, 'free', 'en').map((option) => option.label)
-  assert.deepEqual(labels, ['This sheet', 'This subject', 'The career', 'All my subjects'])
-  assert.deepEqual(scopeOptions(ctx, 'free', 'es').map((option) => option.label), ['Esta hoja', 'Esta materia', 'La carrera', 'Todas mis materias'])
+  assert.deepEqual(labels, ['This sheet', 'This subject', 'The space', 'All my subjects'])
+  assert.deepEqual(scopeOptions(ctx, 'free', 'es').map((option) => option.label), ['Esta hoja', 'Esta materia', 'El espacio', 'Todas mis materias'])
 })
 
 import { blockNotice } from './requestBuilder.js'

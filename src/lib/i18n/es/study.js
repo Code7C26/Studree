@@ -9,8 +9,8 @@ export default {
     allSubjects: 'Todas las materias',
     emptySummariesTitle: 'Sin resúmenes',
     emptyQuizzesTitle: 'Sin exámenes',
-    emptySummaries: 'Todavía no tenés resúmenes. Pedile uno al Brote con «Resumir materia».',
-    emptySummariesSubject: 'Todavía no tenés resúmenes de esta materia. Pedile uno al Brote con «Resumir materia».',
+    emptySummaries: 'Todavía no tenés resúmenes. Pedile uno al Brote con «Resumir».',
+    emptySummariesSubject: 'Todavía no tenés resúmenes de esta materia. Pedile uno al Brote con «Resumir».',
     emptyQuizzes: 'Todavía no tenés exámenes. Pedile uno al Brote con «Tomame examen».',
     emptyQuizzesSubject: 'Todavía no tenés exámenes de esta materia. Pedile uno al Brote con «Tomame examen».',
     deleteSummaryLabel: 'Borrar resumen: {title}',
@@ -29,7 +29,7 @@ export default {
     previousExam: 'Examen anterior',
     previousExamWhere: 'Examen anterior · {where}',
     thisSubject: 'Esta materia',
-    scopeFallback: { sheet: 'una hoja', subject: 'una materia', career: 'toda la carrera', all: 'todas mis materias' },
+    scopeFallback: { sheet: 'una hoja', subject: 'una materia', career: 'todo el espacio', all: 'todas mis materias' },
   },
   summary: {
     download: 'Descargar PDF',
@@ -48,7 +48,7 @@ export default {
     external: 'Incluye conocimiento externo',
     basedOnAll: { one: 'basado en {count} hoja', other: 'basado en {count} hojas' },
     basedOnSome: { one: 'basado en {sheets} de {count} hoja', other: 'basado en {sheets} de {count} hojas' },
-    scope: { sheet: 'Una hoja', subject: 'Una materia', career: 'Toda la carrera', all: 'Todas mis materias' },
+    scope: { sheet: 'Una hoja', subject: 'Una materia', career: 'Todo el espacio', all: 'Todas mis materias' },
     title: 'Resumen · {name}',
   },
   record: {

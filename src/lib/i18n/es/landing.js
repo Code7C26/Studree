@@ -3,7 +3,7 @@ export default {
   hero: {
     title: ['El conocimiento', 'no se guarda.', 'Crece.'],
     subtitle:
-      'Cada apunte es una hoja de tu árbol. Y ahora hay alguien que lo cuida con vos: una IA que conoce toda tu carrera.',
+      'Cada apunte es una hoja de tu árbol. Y ahora hay alguien que lo cuida con vos: una IA que conoce todo tu espacio.',
     cta: 'Empezar gratis',
     secondary: 'Ver cómo funciona',
     treeLabel: 'Árbol de materias: Anatomía, Química y Biología, con el Brote en la raíz',
@@ -45,7 +45,7 @@ export default {
     items: [
       {
         title: 'Escribís tus hojas',
-        text: 'Cada materia es una carpeta de hojas fechadas, ordenadas en Carrera, Materia y Hoja. Escribís como siempre.',
+        text: 'Cada materia es una carpeta de hojas fechadas, ordenadas en Espacio, Materia y Hoja. Escribís como siempre.',
       },
       {
         title: 'Todo queda ordenado y es tuyo',
@@ -59,7 +59,7 @@ export default {
   },
   brote: {
     title: 'El Brote trabaja con lo que vos sabés',
-    intro: 'Vive en toda la app, conoce los apuntes de tu carrera y actúa sobre tus hojas.',
+    intro: 'Vive en toda la app, conoce los apuntes de tu espacio y actúa sobre tus hojas.',
     capabilities: [
       { title: 'Responde con tus hojas', text: 'Y te dice de cuál sacó cada dato.' },
       { title: 'Refuta y completa un tema', text: 'Marca lo que falta o está flojo y propone el texto.' },
@@ -104,7 +104,7 @@ export default {
   ownership: {
     title: 'Tu conocimiento es tuyo',
     text: 'Exportás todas tus hojas a un único archivo Markdown, o a un .zip con una hoja por archivo. Con "Copiar para IA" lo pegás en cualquier asistente y le das de una vez todo lo que sabés.',
-    fileName: 'mi-carrera.md',
+    fileName: 'mi-espacio.md',
     sample: ['# Biología celular', '', '## Mitocondria', 'La mitocondria produce ATP en la respiración celular.', '', '## Ribosomas', 'Sintetizan proteínas.'],
     points: [
       'Cada cuenta ve solo lo suyo: los datos están separados por usuario.',
@@ -119,7 +119,7 @@ export default {
     premiumLabel: 'Premium',
     cta: 'Ver planes y precios',
     free: [
-      'Carreras, materias, hojas, Inicio y exportar: todo.',
+      'Espacios, materias, hojas, Inicio y exportar: todo.',
       'Preguntas y atajos en el texto, con un tope diario.',
       'Resúmenes de materia: pocos por mes.',
       'Pruebas tipo examen: pocas por mes, de una hoja.',
@@ -130,7 +130,7 @@ export default {
       'Todo lo de Gratis.',
       'Un tope diario mucho mayor para preguntas y atajos.',
       'Resúmenes y pruebas sin límite, de materias enteras.',
-      'El Brote lee toda tu carrera.',
+      'El Brote lee todo tu espacio.',
       'Repaso de errores y plan de estudio.',
       'Conocimiento externo completo.',
     ],

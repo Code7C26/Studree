@@ -54,7 +54,7 @@ test('itemTitle: respeta el título y, si falta, usa un respaldo según el alcan
   assert.equal(itemTitle({ title: 'Examen · Bio', scope_type: 'subject' }), 'Examen · Bio')
   assert.equal(itemTitle({ title: null, scope_type: 'subject' }), 'Examen anterior · una materia')
   assert.equal(itemTitle({ title: '  ', scope_type: 'sheet' }), 'Examen anterior · una hoja')
-  assert.equal(itemTitle({ title: null, scope_type: 'career' }), 'Examen anterior · toda la carrera')
+  assert.equal(itemTitle({ title: null, scope_type: 'career' }), 'Examen anterior · todo el espacio')
   assert.equal(itemTitle({ title: null, scope_type: 'all' }), 'Examen anterior · todas mis materias')
   assert.equal(itemTitle({ title: null }), 'Examen anterior')
 })
@@ -63,7 +63,7 @@ import { itemTitle } from './studyItems.js'
 
 test('itemTitle de un examen anterior sin título, en cada idioma', () => {
   assert.equal(itemTitle({ title: 'Mi examen' }, 'en'), 'Mi examen')
-  assert.equal(itemTitle({ scope_type: 'career' }, 'es'), 'Examen anterior · toda la carrera')
-  assert.equal(itemTitle({ scope_type: 'career' }, 'en'), 'Previous exam · the whole career')
+  assert.equal(itemTitle({ scope_type: 'career' }, 'es'), 'Examen anterior · todo el espacio')
+  assert.equal(itemTitle({ scope_type: 'career' }, 'en'), 'Previous exam · the whole space')
   assert.equal(itemTitle({}, 'en'), 'Previous exam')
 })

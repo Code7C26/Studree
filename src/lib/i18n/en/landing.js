@@ -3,7 +3,7 @@ export default {
   hero: {
     title: ['Knowledge', 'is not kept.', 'It grows.'],
     subtitle:
-      'Every note is a sheet on your tree. And now someone looks after it with you: an AI that knows your whole degree.',
+      'Every note is a sheet on your tree. And now someone looks after it with you: an AI that knows everything you study.',
     cta: 'Start free',
     secondary: 'See how it works',
     treeLabel: 'Subject tree: Anatomy, Chemistry and Biology, with the Sprout at the root',
@@ -45,7 +45,7 @@ export default {
     items: [
       {
         title: 'You write your sheets',
-        text: 'Each subject is a folder of dated sheets, organized as Career, Subject and Sheet. You write like you always do.',
+        text: 'Each subject is a folder of dated sheets, organized as Space, Subject and Sheet. You write like you always do.',
       },
       {
         title: 'Everything stays organized and it is yours',
@@ -59,7 +59,7 @@ export default {
   },
   brote: {
     title: 'The Sprout works with what you know',
-    intro: 'It lives across the whole app, knows your degree’s notes and acts on your sheets.',
+    intro: 'It lives across the whole app, knows the notes in your spaces and acts on your sheets.',
     capabilities: [
       { title: 'Answers from your sheets', text: 'And tells you which one each fact came from.' },
       { title: 'Challenges and completes a topic', text: 'Flags what is missing or weak and proposes the text.' },
@@ -104,7 +104,7 @@ export default {
   ownership: {
     title: 'Your knowledge is yours',
     text: 'You export all your sheets to a single Markdown file, or to a .zip with one sheet per file. With "Copy for AI" you paste it into any assistant and give it everything you know at once.',
-    fileName: 'my-career.md',
+    fileName: 'my-space.md',
     sample: ['# Cell biology', '', '## Mitochondria', 'The mitochondria produces ATP in cellular respiration.', '', '## Ribosomes', 'They synthesize proteins.'],
     points: [
       'Each account sees only its own: data is separated by user.',
@@ -119,7 +119,7 @@ export default {
     premiumLabel: 'Premium',
     cta: 'See plans and pricing',
     free: [
-      'Careers, subjects, sheets, Home and export: everything.',
+      'Spaces, subjects, sheets, Home and export: everything.',
       'Questions and shortcuts in the text, with a daily limit.',
       'Subject summaries: a few per month.',
       'Exam-style quizzes: a few per month, from one sheet.',
@@ -130,7 +130,7 @@ export default {
       'Everything in Free.',
       'A much higher daily limit for questions and shortcuts.',
       'Unlimited summaries and quizzes, of whole subjects.',
-      'The Sprout reads your whole degree.',
+      'The Sprout reads your whole space.',
       'Mistake review and study plan.',
       'Full outside knowledge.',
     ],

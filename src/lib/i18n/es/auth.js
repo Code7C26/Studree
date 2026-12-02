@@ -3,7 +3,7 @@ export default {
   login: {
     signinTitle: 'Entrar a ',
     signupTitle: 'Crear cuenta en ',
-    subtitle: 'Tus carreras y apuntes quedan guardados en tu cuenta.',
+    subtitle: 'Tus espacios y apuntes quedan guardados en tu cuenta.',
     submitSignin: 'Entrar',
     submitSignup: 'Crear cuenta',
     switchToSignup: '¿No tenés cuenta? Crear una',

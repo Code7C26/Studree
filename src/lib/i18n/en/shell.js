@@ -1,6 +1,6 @@
 /** App shell: header, tabs, explorer, search (Ctrl K), drawer and 404. */
 export default {
-  nav: { home: 'Home', careers: 'Careers', study: 'My study', profile: 'Profile', signOut: 'Sign out', signIn: 'Sign in' },
+  nav: { home: 'Home', careers: 'Spaces', study: 'My study', profile: 'Profile', signOut: 'Sign out', signIn: 'Sign in' },
   header: { search: 'Search a topic or a subject' },
   tabs: {
     hideExplorer: 'Hide explorer (Ctrl+B)',
@@ -12,8 +12,8 @@ export default {
     title: 'Explorer',
     filterPlaceholder: 'Filter…',
     filterLabel: 'Filter the explorer',
-    noCareersTitle: 'No careers',
-    noCareersMessage: 'Create one from “My careers”.',
+    noCareersTitle: 'No spaces',
+    noCareersMessage: 'Create one from “My spaces”.',
     noResults: 'No results for “{query}”.',
     trash: 'Trash',
     collapse: 'Collapse {label}',

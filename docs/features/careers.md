@@ -5,6 +5,9 @@
 > `src/components/features/careers/CareerCard.jsx`,
 > `src/components/features/careers/CareerFormModal.jsx`, `src/hooks/useCareers.js`
 > **Reemplaza a:** `docs/features/folders-and-subjects.md` (modelo viejo de carpetas)
+> **Nombre visible (2026-12-02):** en la interfaz las carreras se llaman **"Espacios"** ("Mis
+> espacios", "Nuevo espacio"; en inglés "Spaces"). Solo cambió el texto: el código, la tabla
+> `careers`, la ruta `/carreras` y el formato de export (`carrera:`) siguen igual.
 
 ---
 

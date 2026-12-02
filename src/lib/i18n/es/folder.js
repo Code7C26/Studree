@@ -9,7 +9,7 @@ export default {
     sheetNotFound: 'Hoja no encontrada',
     opening: 'Abriendo…',
     maybeDeleted: 'Puede que se haya eliminado.',
-    backToCareer: 'Volver a la carrera',
+    backToCareer: 'Volver al espacio',
     sheetCount: { one: '{count} hoja', other: '{count} hojas' },
     topicCount: { one: '{count} tema', other: '{count} temas' },
     topics: 'Temas',

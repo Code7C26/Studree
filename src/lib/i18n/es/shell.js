@@ -1,6 +1,6 @@
 /** Armazón de la app: cabecera, tabs, explorador, buscador (Ctrl K), drawer y 404. */
 export default {
-  nav: { home: 'Inicio', careers: 'Carreras', study: 'Mi estudio', profile: 'Perfil', signOut: 'Salir', signIn: 'Entrar' },
+  nav: { home: 'Inicio', careers: 'Espacios', study: 'Mi estudio', profile: 'Perfil', signOut: 'Salir', signIn: 'Entrar' },
   header: { search: 'Buscar un tema o una materia' },
   tabs: {
     hideExplorer: 'Ocultar explorador (Ctrl+B)',
@@ -12,8 +12,8 @@ export default {
     title: 'Explorador',
     filterPlaceholder: 'Filtrar…',
     filterLabel: 'Filtrar el explorador',
-    noCareersTitle: 'Sin carreras',
-    noCareersMessage: 'Creá una desde “Mis carreras”.',
+    noCareersTitle: 'Sin espacios',
+    noCareersMessage: 'Creá uno desde “Mis espacios”.',
     noResults: 'Sin resultados para “{query}”.',
     trash: 'Papelera',
     collapse: 'Colapsar {label}',

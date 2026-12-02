@@ -4,6 +4,7 @@ import { chatMood } from '../../../lib/assistant/chatState.js'
 import { actionLabel, MAX_MESSAGE, lockedActionMessage } from '../../../lib/assistant/requestBuilder.js'
 import { QUIZ_ACTIONS, quizOpenReason, blocksNewQuiz, canRetrySave } from '../../../lib/assistant/quizSession.js'
 import { Icon } from '../../ui/Icon'
+import { ActionResultWindow } from './ActionResultWindow'
 import { Brote } from './Brote'
 import { ChatThread } from './ChatThread'
 import { QuizRunner } from './QuizRunner'
@@ -48,7 +49,10 @@ export function AssistantPanel({ open, focusSignal, onClose, onMood }) {
   const {
     state, plan, mode, setMode, scope, setScope, scopeOptions, send, runAction, stop, acceptProposal, rejectProposal,
     quizSession, submitQuiz, discardOpenQuiz, retryQuizSave, inlineBusy, summaryDoc, retrySummarySave, summaryPending,
+    actionScopeOptions, actionResult, closeActionResult, acceptResultProposal, rejectResultProposal,
   } = useAssistant()
+  // Acción tocada que espera que el usuario elija sobre qué (hoja, materia o espacio).
+  const [picking, setPicking] = useState(/** @type {string|null} */ (null))
   // Con una prueba sin terminar no se puede pedir otra: la reemplazaría (respuestas perdidas y cupo gastado).
   const quizOpen = blocksNewQuiz(quizSession)
   // La prueba se abre sola en su ventana apenas llega; "Salir" la esconde sin perderla.
@@ -187,8 +191,12 @@ export function AssistantPanel({ open, focusSignal, onClose, onMood }) {
                 disabled={state.busy || quizBlocked}
                 title={quizBlocked ? quizOpenReason() : undefined}
                 aria-describedby={quizBlocked ? 'brote-quiz-open-hint' : undefined}
-                onClick={() => runAction(action)}
-                className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-xs text-text-muted transition-colors hover:border-accent/60 hover:text-text disabled:opacity-50"
+                aria-expanded={locked ? undefined : picking === action}
+                // Bloqueada por el plan: avisa enseguida. Si no, primero se elige sobre qué.
+                onClick={() => (locked ? runAction(action) : setPicking((p) => (p === action ? null : action)))}
+                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs transition-colors hover:border-accent/60 hover:text-text disabled:opacity-50 ${
+                  picking === action ? 'border-accent/60 text-text' : 'border-border text-text-muted'
+                }`}
               >
                 {locked ? <Icon name="lock" size={12} /> : <Icon name="sparkles" size={12} />}
                 {actionLabel(action)}
@@ -197,6 +205,36 @@ export function AssistantPanel({ open, focusSignal, onClose, onMood }) {
             )
           })}
         </div>
+        {picking && (
+          <div role="group" aria-label={t('assistant.picker.title', { action: actionLabel(picking) })} className="space-y-1.5 rounded-lg border border-border bg-surface-2 p-2">
+            <p className="text-xs text-text-muted">{t('assistant.picker.title', { action: actionLabel(picking) })}</p>
+            {actionScopeOptions.length === 0 ? (
+              <p className="text-xs text-text-muted">{t('assistant.notices.pickScope')}</p>
+            ) : (
+              <div className="flex flex-wrap gap-1.5">
+                {actionScopeOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    disabled={option.locked || state.busy || (quizOpen && QUIZ_ACTIONS.includes(picking))}
+                    onClick={() => {
+                      const action = picking
+                      setPicking(null)
+                      runAction(action, option.value)
+                    }}
+                    className="inline-flex items-center gap-1 rounded-md border border-border bg-surface px-2.5 py-1 text-xs text-text transition-colors hover:border-accent/60 disabled:opacity-50"
+                  >
+                    {option.locked && <Icon name="lock" size={12} />}
+                    {option.locked ? t('assistant.panel.scopeLocked', { label: option.label }) : option.label}
+                  </button>
+                ))}
+              </div>
+            )}
+            <button type="button" onClick={() => setPicking(null)} className="text-xs text-text-muted underline-offset-2 hover:text-text hover:underline">
+              {t('assistant.picker.cancel')}
+            </button>
+          </div>
+        )}
         {quizOpen && (
           <p id="brote-quiz-open-hint" className="text-xs text-text-muted">
             {quizOpenReason()}
@@ -212,6 +250,15 @@ export function AssistantPanel({ open, focusSignal, onClose, onMood }) {
         onOpenQuiz={quizSession ? () => setQuizVisible(true) : undefined}
         onOpenSummary={summaryDoc ? () => setSummaryVisible(true) : undefined}
       />
+
+      {actionResult && (
+        <ActionResultWindow
+          result={actionResult}
+          onClose={closeActionResult}
+          onAccept={acceptResultProposal}
+          onReject={rejectResultProposal}
+        />
+      )}
 
       {summaryDoc && (
         <SummaryWindow key={summaryDoc.key} summaryDoc={summaryDoc} open={summaryVisible} onClose={() => setSummaryVisible(false)} onRetry={retrySummarySave} />

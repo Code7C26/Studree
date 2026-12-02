@@ -2,13 +2,13 @@
 export default {
   page: {
     unrelateMessage: '"{subject}" and "{requires}" are no longer related.',
-    notFound: 'Career not found',
-    backToCareers: '← Back to my careers',
-    back: '← My careers',
+    notFound: 'Space not found',
+    backToCareers: '← Back to my spaces',
+    back: '← My spaces',
     progress: '{approved}/{total} subjects passed ({percent}%)',
     noSubjects: 'There are no subjects yet.',
     usesPrereq: 'Uses prerequisites',
-    usesPrereqHint: 'Turn it on if subjects require each other (career). Turn it off for a course or organizer.',
+    usesPrereqHint: 'Turn it on if subjects require each other, like in a degree. Turn it off for a course or organizer.',
     export: 'Export',
     dismiss: 'Dismiss notice',
     newSubject: 'New subject',

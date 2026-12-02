@@ -22,6 +22,7 @@ import {
 } from '../lib/assistant/quizSession.js'
 import {
   initialChat, reduceEvent, addUserMessage, setProposalStatus, finishRequest, setError, setNotice, appendExchange,
+  markBusy, isResultEvent,
 } from '../lib/assistant/chatState.js'
 import {
   createInline, reduceInline, addInlineAnswer, inlineHistory, inlineView,
@@ -33,8 +34,8 @@ import {
 } from '../lib/assistant/summarySession.js'
 import { createRequestSlot } from '../lib/assistant/requestSlot.js'
 import {
-  actionLabel, MAX_MESSAGE, actionScope, blockReason, buildHistory, buildRequest, buildScope, lockedActionMessage,
-  resolveScopeType, scopeOptions, blockNotice,
+  MAX_MESSAGE, actionScopeOptions, blockReason, buildHistory, buildRequest, buildScope, lockedActionMessage,
+  resolveScopeType, scopeOptions, blockNotice, RESULT_WINDOW_ACTIONS,
 } from '../lib/assistant/requestBuilder.js'
 import { t } from '../lib/i18n/index.js'
 import { useI18n } from './useI18n.js'
@@ -113,6 +114,17 @@ function applyInFolder(context, proposal) {
  */
 
 /**
+ * Resultado de una acción de texto (plan de estudio, huecos, conexiones): se
+ * muestra en su ventana y nunca en el chat. `chat` reusa el estado del chat
+ * para el texto, las propuestas, el estado y el error de esa respuesta.
+ * @typedef {Object} ActionResult
+ * @property {number} key
+ * @property {string} action
+ * @property {ScopeType} scopeType
+ * @property {ChatState} chat
+ */
+
+/**
  * @returns {{
  *   state: ChatState,
  *   context: AssistantContext|null,
@@ -122,8 +134,13 @@ function applyInFolder(context, proposal) {
  *   scope: ScopeType|null,
  *   setScope: (scope: ScopeType) => void,
  *   scopeOptions: ScopeOption[],
+ *   actionScopeOptions: ScopeOption[],
  *   send: (text: string) => boolean,
- *   runAction: (action: string, extra?: Object) => void,
+ *   runAction: (action: string, scopeType?: ScopeType|null) => void,
+ *   actionResult: ActionResult|null,
+ *   closeActionResult: () => void,
+ *   acceptResultProposal: (id: string) => void,
+ *   rejectResultProposal: (id: string) => void,
  *   stop: () => void,
  *   acceptProposal: (id: string) => void,
  *   rejectProposal: (id: string) => void,
@@ -184,6 +201,19 @@ export function useAssistant() {
   const putSummary = useCallback((/** @type {SummarySession|null} */ next) => {
     summaryRef.current = next
     setSummaryDoc(next)
+  }, [])
+
+  /** Resultado de la última acción de texto (su ventana). Los eventos de un pedido viejo traen otra `key`. */
+  const [actionResult, setActionResult] = useState(/** @type {ActionResult|null} */ (null))
+  const actionResultRef = useRef(/** @type {ActionResult|null} */ (null))
+  const lastResultKeyRef = useRef(0)
+  /** Cambia el `chat` del resultado `key` (si sigue siendo el actual). */
+  const updateResult = useCallback((/** @type {number} */ key, /** @type {(chat: ChatState) => ChatState} */ fn) => {
+    setActionResult((r) => {
+      const next = r && r.key === key ? { ...r, chat: fn(r.chat) } : r
+      actionResultRef.current = next
+      return next
+    })
   }, [])
 
   useEffect(() => {
@@ -281,11 +311,16 @@ export function useAssistant() {
      * @param {{type: ScopeType, id?: string}|null} [input.scopeOverride]  Alcance fijo (la corrección usa el de la prueba).
      * @param {'chat'|{inlineId: number}} [input.target]
      * @param {Array<{role: 'user'|'model', text: string}>} [input.history]  Solo para la tarjeta.
+     * @param {boolean} [input.silent]  Acción de un chip (o la corrección): no deja rastro en el chat.
+     *   Su texto y sus propuestas van a la ventana del resultado (plan, huecos, conexiones) o se descartan
+     *   (resumen y prueba ya tienen su ventana).
      * @returns {Promise<{error: string|null, grades: Array<Object>|null}>}
      */
-    async ({ fields, visibleText = '', selection = null, scopeOverride = null, target = 'chat', history = [] }) => {
+    async ({ fields, visibleText = '', selection = null, scopeOverride = null, target = 'chat', history = [], silent = false }) => {
       const inlineId = target === 'chat' ? null : target.inlineId
       const scopeValue = scopeOverride ?? buildScope(scope, context)
+      /** `key` de la ventana del resultado de este pedido (solo acciones de texto). */
+      let resultKey = null
       /** Datos del pedido de resumen (se toman acá: al llegar ya pudo cambiar la carpeta). */
       let summaryMeta = null
       /** @type {Object|null} */
@@ -329,7 +364,15 @@ export function useAssistant() {
         scope: scopeValue,
       })
       const controller = slot.claim(inlineId === null ? 'chat' : 'inline')
-      if (inlineId === null) setState((s) => addUserMessage(s, visibleText))
+      if (inlineId === null) setState((s) => (silent ? markBusy(s) : addUserMessage(s, visibleText)))
+      if (inlineId === null && silent && RESULT_WINDOW_ACTIONS.includes(fields.action)) {
+        resultKey = lastResultKeyRef.current + 1
+        lastResultKeyRef.current = resultKey
+        /** @type {ActionResult} */
+        const fresh = { key: resultKey, action: fields.action, scopeType: scopeValue.type, chat: markBusy(initialChat()) }
+        actionResultRef.current = fresh
+        setActionResult(fresh)
+      }
       if (summaryMeta) setSummaryRequesting(true)
       /** @type {Array<Object>|null} */
       let grades = null
@@ -354,9 +397,16 @@ export function useAssistant() {
           if (event?.type === 'quiz' && Array.isArray(event.questions) && meta) {
             putQuiz(createQuizSession(quizRef.current ?? { key: lastQuizKeyRef.current }, meta, event.questions))
           }
+          if (resultKey !== null) updateResult(resultKey, (chat) => reduceEvent(chat, tagProposal(event, selection)))
+          // Sin rastro: el texto y las propuestas de una acción nunca entran al chat.
+          if (silent && isResultEvent(event)) return
           setState((s) => reduceEvent(s, tagProposal(event, selection)))
         },
       })
+      if (resultKey !== null) {
+        const key = resultKey
+        updateResult(key, (chat) => finishRequest(chat, controller.signal.aborted ? null : error))
+      }
       // Solo lo suelta si sigue siendo suyo (un atajo nuevo pudo haberlo reemplazado).
       slot.release(controller)
       if (summaryMeta) {
@@ -376,7 +426,7 @@ export function useAssistant() {
       setState((s) => finishRequest(s, error))
       return { error: error ?? streamError, grades }
     },
-    [scope, context, mode, putQuiz, slot, saveNewSummary],
+    [scope, context, mode, putQuiz, slot, saveNewSummary, updateResult],
   )
 
   const start = useCallback(
@@ -415,24 +465,65 @@ export function useAssistant() {
     [start, scope, context, slot],
   )
 
+  const actionOptions = useMemo(() => actionScopeOptions(context, plan, lang), [context, plan, lang])
+
   const runAction = useCallback(
-    (action, extra = {}) => {
+    /**
+     * Lanza una acción de chip sobre el alcance que eligió el usuario (hoja,
+     * materia o espacio). No deja rastro en el chat (`silent`).
+     * @param {string} action
+     * @param {ScopeType|null} [scopeType]
+     */
+    (action, scopeType = null) => {
       const locked = lockedActionMessage(action, plan)
       if (locked) {
         setState((s) => setNotice(s, locked))
         return
       }
-      // Huecos y conexiones tienen su propio alcance (no el del panel).
-      const fixed = actionScope(action, context)
-      if (fixed === null) {
-        setState((s) => setNotice(s, notice('noSubject')))
+      const option = actionOptions.find((o) => o.value === scopeType)
+      if (option?.locked) {
+        setState((s) => setNotice(s, t('assistant.errors.feature.allScope')))
         return
       }
-      const { label, ...fields } = extra ?? {}
-      const visible = label ?? actionLabel(action) ?? fields.message ?? action
-      start({ ...fields, action }, visible, null, fixed ?? null)
+      const scopeValue = option ? buildScope(option.value, context) : null
+      if (!scopeValue) {
+        setState((s) => setNotice(s, notice('pickScope')))
+        return
+      }
+      run({ fields: { action }, scopeOverride: scopeValue, silent: true })
     },
-    [plan, context, start],
+    [plan, context, run, actionOptions],
+  )
+
+  /** Cierra la ventana del resultado: si todavía estaba respondiendo, corta el pedido. */
+  const closeActionResult = useCallback(() => {
+    if (actionResultRef.current?.chat.busy) slot.abort('chat')
+    actionResultRef.current = null
+    setActionResult(null)
+  }, [slot])
+
+  /** Aplica una propuesta que vino en la ventana del resultado. */
+  const acceptResultProposal = useCallback(
+    (/** @type {string} */ id) => {
+      const current = actionResultRef.current
+      const proposal = current?.chat.proposals.find((p) => p.id === id)
+      if (!current || !proposal || proposal.status !== 'pending') return
+      const result = applyInFolder(context, proposal)
+      updateResult(current.key, (chat) =>
+        result.ok
+          ? setProposalStatus(chat, id, 'applied', { sheetCreatedAt: result.sheetCreatedAt })
+          : setError(setProposalStatus(chat, id, 'failed'), /** @type {{error: string}} */ (result).error),
+      )
+    },
+    [context, updateResult],
+  )
+
+  const rejectResultProposal = useCallback(
+    (/** @type {string} */ id) => {
+      const current = actionResultRef.current
+      if (current) updateResult(current.key, (chat) => setProposalStatus(chat, id, 'rejected'))
+    },
+    [updateResult],
   )
 
   /**
@@ -638,7 +729,8 @@ export function useAssistant() {
         let grades = null
         let gradeError = null
         if (answers.length) {
-          const res = await start({ action: 'quiz_grade', answers }, notice('gradeLabel'), null, session.scope)
+          // Sin rastro en el chat: la corrección se ve en la ventana de la prueba.
+          const res = await run({ fields: { action: 'quiz_grade', answers }, scopeOverride: session.scope, silent: true })
           grades = res.grades
           gradeError = res.grades ? null : res.error ?? notice('gradeFailed')
         }
@@ -655,7 +747,7 @@ export function useAssistant() {
       }
       return outcome
     },
-    [start, saveQuizOutcome, putQuiz, slot],
+    [run, saveQuizOutcome, putQuiz, slot],
   )
 
   /**
@@ -721,8 +813,13 @@ export function useAssistant() {
     scope,
     setScope,
     scopeOptions: options,
+    actionScopeOptions: actionOptions,
     send,
     runAction,
+    actionResult,
+    closeActionResult,
+    acceptResultProposal,
+    rejectResultProposal,
     stop,
     acceptProposal,
     rejectProposal,

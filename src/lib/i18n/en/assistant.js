@@ -36,7 +36,7 @@ export default {
     period: { day: 'today', month: 'this month' },
   },
   actions: {
-    summary: 'Summarize subject',
+    summary: 'Summarize',
     quiz: 'Quiz me',
     weak_review: 'Review mistakes',
     study_plan: 'Study plan',
@@ -49,7 +49,16 @@ export default {
     connections: 'Connections between topics are part of Premium.',
     generic: 'It is part of Premium.',
   },
-  scope: { sheet: 'This sheet', subject: 'This subject', career: 'The career', all: 'All my subjects' },
+  picker: {
+    title: 'About what? · {action}',
+    cancel: 'Cancel',
+  },
+  result: {
+    title: '{action} · {scope}',
+    stop: 'Stop',
+    close: 'Close',
+  },
+  scope: { sheet: 'This sheet', subject: 'This subject', career: 'The space', all: 'All my subjects' },
   notices: {
     noScope: 'Open a subject to ask the Sprout (or go Premium to ask about all of them).',
     noContext: 'Open the subject’s folder to apply the change.',
@@ -57,11 +66,10 @@ export default {
     inlineBusy: 'The Sprout is answering in the chat: try again when it finishes.',
     cancelled: 'You stopped the answer.',
     applyFailed: 'The change could not be applied.',
-    gradeLabel: 'Grade my written answers',
     gradeFailed: 'The written answers could not be graded.',
     topicsNotUpdated: 'I saved the exam, but I could not update your weak topics.',
     submitFailed: 'Something went wrong grading or saving the exam. Try again later.',
-    noSubject: 'Open a subject to find its gaps.',
+    pickScope: 'Open a sheet, a subject or a space to use this feature.',
     quizOpen: 'Finish or discard the open exam to ask for another.',
   },
   errors: {
@@ -72,7 +80,7 @@ export default {
     unconfigured: 'The assistant is not configured yet (the function keys are missing).',
     unexpected: 'An unexpected error happened in the Sprout.',
     feature: {
-      allScope: 'Asking about the whole career or all your subjects is part of Premium.',
+      allScope: 'Asking about the whole space or all your subjects is part of Premium.',
       weakReview: 'Reviewing weak topics is part of Premium.',
       studyPlan: 'The study plan is part of Premium.',
       connections: 'Connections between topics are part of Premium.',
@@ -155,7 +163,7 @@ export default {
     unanswered: 'Not answered',
     titleReview: 'Mistake review',
     titleExam: 'Exam',
-    titleCareer: 'The whole career',
+    titleCareer: 'The whole space',
     titleAll: 'All my subjects',
     ungraded: {
       one: 'One written question could not be graded and does not count toward the score.',

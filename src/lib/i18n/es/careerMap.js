@@ -2,13 +2,13 @@
 export default {
   page: {
     unrelateMessage: '"{subject}" y "{requires}" dejan de estar relacionadas.',
-    notFound: 'Carrera no encontrada',
-    backToCareers: '← Volver a mis carreras',
-    back: '← Mis carreras',
+    notFound: 'Espacio no encontrado',
+    backToCareers: '← Volver a mis espacios',
+    back: '← Mis espacios',
     progress: '{approved}/{total} materias aprobadas ({percent}%)',
     noSubjects: 'Todavía no hay materias.',
     usesPrereq: 'Usa correlativas',
-    usesPrereqHint: 'Activalo si las materias tienen requisitos entre sí (carrera). Desactivalo para un curso u organizador.',
+    usesPrereqHint: 'Activalo si las materias tienen requisitos entre sí, como en una carrera. Desactivalo para un curso u organizador.',
     export: 'Exportar',
     dismiss: 'Cerrar aviso',
     newSubject: 'Nueva materia',
