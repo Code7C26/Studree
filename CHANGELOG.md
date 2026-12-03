@@ -6,6 +6,19 @@
 
 ---
 
+## [0.26.21] — 2026-12-02
+
+### Changed — Exportar: los formatos dicen qué son, no para quién
+
+> Request: "cuando tocás exportar también dice .md único para IA y .zip para Obsidian. Suena que es
+> exclusivamente para eso, no me gusta, cambialo".
+
+- `src/lib/i18n/{es,en}/importExport.js`: `export.intro`, `formatMd` y `formatZip` describen el
+  archivo ("Un solo .md, con todas las hojas juntas", ".zip con carpetas, una hoja por archivo")
+  en vez de nombrar la IA u Obsidian. "Copiar para IA" no cambia: ese botón sí arma el texto para una IA.
+
+---
+
 ## [0.26.20] — 2026-12-02
 
 ### Added — Brote: resumir o tomar examen sobre temas u hojas en particular
