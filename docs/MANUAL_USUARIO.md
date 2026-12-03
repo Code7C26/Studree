@@ -13,7 +13,7 @@
 2. [Empezar: entrar y crear tu cuenta](#2-empezar-entrar-y-crear-tu-cuenta)
 3. [Recorrido de la pantalla](#3-recorrido-de-la-pantalla)
 4. [Inicio](#4-inicio)
-5. [Carreras y materias](#5-carreras-y-materias)
+5. [Espacios y materias](#5-espacios-y-materias)
 6. [La Carpeta: escribir tus apuntes](#6-la-carpeta-escribir-tus-apuntes)
 7. [El Brote, tu asistente de IA](#7-el-brote-tu-asistente-de-ia)
 8. [Exámenes, resúmenes y Mi estudio](#8-exámenes-resúmenes-y-mi-estudio)
@@ -35,12 +35,12 @@ Brote**, que conoce esos apuntes y estudia con vos.
 Todo se ordena en tres niveles:
 
 ```
-Carrera  →  Materia  →  Hoja
+Espacio  →  Materia  →  Hoja
 (el árbol)   (las ramas)   (las hojas)
 ```
 
-- **Carrera:** una carrera universitaria, un año del secundario o un curso.
-- **Materia:** cada materia de esa carrera. Adentro es una carpeta.
+- **Espacio:** una carrera universitaria, un año del secundario, un curso o una capacitación.
+- **Materia:** cada materia de ese espacio. Adentro es una carpeta.
 - **Hoja:** cada apunte. Las hojas no llevan título: se identifican por la fecha y la hora en que
   las creaste, como en una carpeta de papel.
 
@@ -67,9 +67,9 @@ Carrera  →  Materia  →  Hoja
 
 ## 3. Recorrido de la pantalla
 
-- **Barra superior:** logo, buscador (`Ctrl+K`) y las secciones **Inicio · Carreras · Mi estudio
+- **Barra superior:** logo, buscador (`Ctrl+K`) y las secciones **Inicio · Espacios · Mi estudio
   · Perfil**.
-- **Explorador lateral** (`Ctrl+B`): el árbol de tus carreras y materias. Al pie, la
+- **Explorador lateral** (`Ctrl+B`): el árbol de tus espacios y materias. Al pie, la
   **Papelera**.
 - **Pestañas:** cada materia que abrís queda en una pestaña, como tener varias carpetas abiertas
   sobre la mesa.
@@ -92,27 +92,28 @@ Es lo primero que ves al entrar. Te saluda según la hora y te muestra:
 
 ---
 
-## 5. Carreras y materias
+## 5. Espacios y materias
 
-### Crear una carrera
+### Crear un espacio
 
-1. Andá a **Carreras** y tocá **+ Nueva carrera**.
+1. Andá a **Espacios** y tocá **+ Nuevo espacio**.
 2. Elegí nombre, color y tipo:
-   - **Carrera con correlativas:** para carreras con plan de estudios (por ejemplo, la
+   - **Espacio con correlativas:** para carreras con plan de estudios (por ejemplo, la
      universidad).
-   - **Curso / organizador:** para cursos sueltos o el secundario, sin correlativas.
+   - **Curso u organizador:** para cursos sueltos, capacitaciones o el secundario, sin
+     correlativas.
 3. Cada tarjeta muestra cuántas materias tenés, cuántas aprobaste y una barra de progreso.
 
-### El mapa de la carrera
+### El mapa del espacio
 
-Al abrir una carrera ves sus materias como un **mapa interactivo**:
+Al abrir un espacio ves sus materias como un **mapa interactivo**:
 
 - **Nueva materia:** con el botón o con doble click en el fondo, que la crea en ese punto.
 - **Abrir una materia:** doble click sobre ella.
 - **Mover:** arrastrala. La posición queda guardada. **⟲ Reordenar** vuelve al acomodo
   automático.
 - **Estado de cada materia:** ○ Pendiente · ◐ Cursando · ✓ Aprobada.
-- **Correlativas** (solo en carreras con correlativas): arrastrá una línea de una materia a
+- **Correlativas** (solo en espacios con correlativas): arrastrá una línea de una materia a
   otra. La línea **sólida** marca la correlativa para *cursar* y la **punteada**, para *rendir
   el final*. Las materias que todavía no podés cursar aparecen con un 🔒 candado, y se
   desbloquean solas cuando aprobás las correlativas.
@@ -145,7 +146,7 @@ papel crema con renglones y el margen del color de la materia.
 - **Buscar en la materia** (`Ctrl+F`): resalta todas las coincidencias en todas las hojas.
   `Enter` va a la siguiente y `Shift+Enter`, a la anterior.
 - **Leer** (modo lectura): oculta todo menos el papel. `Esc` para salir.
-- **Buscador global** (`Ctrl+K`): busca carreras, materias y texto dentro de cualquier hoja.
+- **Buscador global** (`Ctrl+K`): busca espacios, materias y texto dentro de cualquier hoja.
 
 ### Adjuntos
 
@@ -185,7 +186,12 @@ La respuesta aparece justo debajo del texto que seleccionaste.
 
 ### Otras cosas que hace
 
-- **Resumir materia:** arma un resumen que podés guardar como hoja o descargar en PDF.
+Cada función te pregunta primero **¿Sobre qué?**: *esta hoja*, *esta materia* o *el espacio*
+(Premium). En **Resumir** y **Tomame examen** podés aclarar algo en **¿Algo en
+particular?**, por ejemplo *"solo Mitosis y Meiosis"* o *"las hojas del 12/10 y 15/10"*. Lo que
+hace la función no queda en el chat.
+
+- **Resumir:** arma un resumen que podés guardar como hoja o descargar en PDF.
 - **Tomame examen:** ver la [sección 8](#8-exámenes-resúmenes-y-mi-estudio).
 - **Detectar huecos:** lista los temas que mencionás pero nunca desarrollaste.
 - **Plan de estudio** *(Premium)*: usa tus fechas del Inicio para decirte qué repasar y cuándo.
@@ -198,10 +204,11 @@ La respuesta aparece justo debajo del texto que seleccionaste.
 
 ### Tomar un examen
 
-1. Pedile al Brote **Tomame examen**.
-2. Elegí qué temas entran, cuántas preguntas y de qué tipo: **opción múltiple, verdadero o falso
-   o desarrollo**.
-3. Respondé. El Brote corrige cada respuesta, **explica por qué** y te dice en qué hoja está el
+1. En el Brote, tocá **Tomame examen**.
+2. Elegí sobre qué: *esta hoja*, *esta materia* o *el espacio*. Si querés, aclarale temas u
+   hojas en **¿Algo en particular?**.
+3. El Brote arma **5 preguntas** que mezclan **opción múltiple, verdadero o falso y desarrollo**.
+4. Respondé. El Brote corrige cada respuesta, **explica por qué** y te dice en qué hoja está el
    tema.
 
 ### Mi estudio
@@ -264,9 +271,11 @@ materia en **solo lectura**, sin necesidad de cuenta. Los adjuntos no se compart
 
 Desde la Carpeta:
 
-- **`.md`:** un único archivo con toda la materia.
-- **`.zip`:** la materia con todos sus adjuntos.
-- **Copiar para IA:** copia los apuntes listos para pegar en cualquier otra IA.
+Elegí el alcance (*esta materia*, *todo el espacio* o *todos mis espacios*) y el formato:
+
+- **`.md`:** un solo archivo, con todas las hojas juntas.
+- **`.zip`:** carpetas con una hoja por archivo y los adjuntos de cada hoja.
+- **Copiar para IA:** copia los apuntes listos para pegar en cualquier IA.
 
 ### Importar
 
@@ -277,7 +286,7 @@ un export de Studree.
 
 ## 12. Papelera
 
-Lo que borrás (carreras, materias u hojas) **no desaparece enseguida**:
+Lo que borrás (espacios, materias u hojas) **no desaparece enseguida**:
 
 - Apenas lo borrás aparece el aviso **Deshacer** durante unos segundos.
 - Después queda **30 días** en la **Papelera** (al pie del explorador), desde donde lo podés
@@ -301,11 +310,13 @@ Muestra tu cuenta, cuánto contenido cargaste y tu plan. Desde acá:
 
 | | **Gratis** | **Premium** — ARS 4.999/mes |
 |---|---|---|
-| Carreras, materias, hojas, adjuntos, tarjetas | ✅ Sin límite | ✅ Sin límite |
-| Chat con el Brote | 20 por día | 200 por día |
+| Espacios, materias, hojas, adjuntos, tarjetas | ✅ Sin límite | ✅ Sin límite |
+| Chat y atajos con el Brote | 20 por día | 200 por día |
+| Respuestas con conocimiento externo | 5 por día | 100 por día |
 | Resúmenes y exámenes | 3 por mes de cada uno | Sin tope |
+| Detectar huecos | 3 por mes | Sin tope |
 | Foto a hoja | 5 por día | 100 por día |
-| Alcance del Brote | La materia o la carrera | Todas tus carreras |
+| Alcance del Brote | La hoja o la materia | También todo el espacio y todas tus materias |
 | Plan de estudio, repaso de errores, conexiones | — | ✅ |
 
 Para pasar a Premium: **Perfil → Planes → Pasar a Premium**. Hace falta haber guardado la

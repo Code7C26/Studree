@@ -6,6 +6,20 @@
 
 ---
 
+## [0.26.22] — 2026-12-03
+
+### Docs — Manual de usuario al día con Espacios y el Brote
+
+> Request: "dale corregí el manual de usuario".
+
+- `docs/MANUAL_USUARIO.md`: "carrera" pasa a "espacio" donde es el nombre de la app (niveles,
+  menú, crear un espacio, mapa, papelera); el Brote pregunta "¿Sobre qué?" y acepta "¿Algo en
+  particular?"; el examen arma 5 preguntas mezcladas (no se elige cantidad ni tipo); exportar
+  explica el alcance y los formatos sin "para IA" ni "para Obsidian"; la tabla de planes corrige
+  el alcance del plan gratis (hoja o materia) y suma conocimiento externo y huecos.
+
+---
+
 ## [0.26.21] — 2026-12-02
 
 ### Changed — Exportar: los formatos dicen qué son, no para quién
