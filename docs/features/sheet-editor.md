@@ -57,6 +57,15 @@ representa (sin colores de texto, sin tablas complejas).
 
 > `updated_at` de las hojas solo cambia con el contenido (trigger, migración 0003).
 
+## Links a páginas web
+
+- El botón **Enlace** de la barra (o pegar una URL suelta, por `autolink`) convierte el texto en
+  un link. El link de TipTap va con `openOnClick: false` para poder editar su texto.
+- **Tocar un link lo abre en otra pestaña** (`noopener`): lo hace `WebLinkClick`
+  (`src/lib/editor/webLinks.js`). Solo abre `http`, `https` y `mailto`; un dominio sin protocolo
+  (`youtube.com/…`) se abre con `https://`. Nunca abre `javascript:` ni los adjuntos
+  (`adjunto:`), que tienen su propio click.
+
 ## `[[Temas]]` y búsqueda (ADR-017)
 
 - `[[Mitosis]]` se ve como link en el color de la materia: el click lleva al tema (heading) "Mitosis" de la

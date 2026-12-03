@@ -20,6 +20,7 @@ import { HighlightExtension, setSearch, getSearchHits } from '../../../lib/edito
 import { BroteAnchorExtension } from '../../../lib/editor/broteAnchor.js'
 import { AttachmentImage, AttachmentLinkClick } from '../../../lib/editor/attachmentNodes.js'
 import { ATTACHMENT_PROTOCOL } from '../../../lib/attachments/refs.js'
+import { WebLinkClick } from '../../../lib/editor/webLinks.js'
 
 /**
  * @param {Object} props
@@ -72,6 +73,8 @@ export function SheetEditor({
         isUploading: (id) => callbacks.current.attachments?.isUploading(id) ?? false,
       }),
       AttachmentLinkClick.configure({ onOpen: (id) => callbacks.current.attachments?.open(id) }),
+      // Links a páginas: el link va con openOnClick: false, así que el click lo abre esto.
+      WebLinkClick,
       Markdown.configure({ html: false, transformPastedText: true }),
       HighlightExtension.configure({ onWikiLink: (title) => callbacks.current.onWikiLink?.(title) }),
       // Ancla de la tarjeta de un atajo del Brote (widget: no entra en el Markdown).

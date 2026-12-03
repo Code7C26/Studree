@@ -134,6 +134,9 @@ papel crema con renglones y el margen del color de la materia.
 - **Se guarda solo.** Arriba de cada hoja ves *Guardando… / Guardado*. No hay botón de guardar.
 - La barra de herramientas tiene negrita, cursiva, títulos, listas, listas de tareas, citas y
   código.
+- **Enlace** (🔗): seleccioná un texto, tocá el botón y pegá la dirección de una página (un video,
+  el aula virtual). Tocar el link lo abre en otra pestaña. Si pegás una dirección suelta, se
+  vuelve link sola.
 
 ### Temas e índice
 

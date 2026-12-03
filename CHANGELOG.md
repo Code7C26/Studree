@@ -6,6 +6,22 @@
 
 ---
 
+## [0.26.23] — 2026-12-03
+
+### Fixed — Los links a páginas web de una hoja no se abrían
+
+> Request: "ahí puse un link y no me llevó".
+
+- `src/lib/editor/webLinks.js` (nuevo): `webLinkHref`, `handleWebLinkClick` y la extensión
+  `WebLinkClick`: tocar un link `http`, `https` o `mailto` lo abre en otra pestaña. Un dominio sin
+  protocolo se abre con `https://`; `javascript:` y los adjuntos no.
+- `src/components/features/sheetEditor/SheetEditor.jsx`: suma `WebLinkClick` (el link de TipTap
+  sigue con `openOnClick: false`).
+- `src/lib/editor/webLinks.test.js`: tests de qué se abre y qué no.
+- Docs: `docs/features/sheet-editor.md` (Links a páginas web) y `docs/MANUAL_USUARIO.md` (Enlace).
+
+---
+
 ## [0.26.22] — 2026-12-03
 
 ### Docs — Manual de usuario al día con Espacios y el Brote
